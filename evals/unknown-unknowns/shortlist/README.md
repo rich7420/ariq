@@ -16,6 +16,26 @@ credit for a repository that never reaches the user. On these new tasks,
 Mixed found 31 linked repositories across all three pages. The standard
 merge showed 28. Broadening all three queries showed 26.
 
+## Could better ordering alone pass the rule?
+
+For these recorded Mixed pages, **no**. Hold the ordinary standard list
+fixed at 25 hits. A six-point gain on 93 questions requires at least 31
+hits. Only 31 targets occur anywhere in the three Mixed pages. Even an
+ordering that put all 31 on the shortlist would leave nine wins and three
+losses against that fixed baseline. The paired p would be 0.146. Any
+smaller subset would miss the gain threshold.
+
+This [post hoc calculation](RESULTS.md#limits-of-the-recorded-pages)
+applies to this candidate pool. It leaves room for different queries,
+other sources and useful tools outside the answer key.
+
+The [12-question follow-up](RESULTS.md#follow-up-with-the-answer-supplied)
+also points to two distinct situations. Six targets appeared when the
+same terms were restricted to a known repository. For another six, all
+three restricted queries still came up empty. This changes the query
+and uses the answer itself. It cannot identify why a target was absent
+from the earlier pages or predict the value of a particular rewrite.
+
 ## What would change a developer's decision?
 
 The [case reading](RESULTS.md#selected-cases) is exploratory. An exact
