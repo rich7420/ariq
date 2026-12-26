@@ -132,20 +132,23 @@ export class Explorations{
         else duplicates++;
       }
       for(const f of facts)s.facts.set(key(f.key)+'|'+f.basis,{...f});
-      s.queries.set(k,{q:query,done:true});if(outcome==='unavailable')s.failures++;
       const gain=added.length+upgraded.length;s.changes+=gain;
       s.totalAdded+=added.length;s.totalUpgraded+=upgraded.length;s.totalDuplicates+=duplicates;
-      if(x.step==='observe'){s.round++; if(gain){s.dry=0;}else{s.dry++;s.noGainSearches++;}}
-      const expectedQuery=s.next;
+      const queryExecuted=x.step==='observe';
+      if(queryExecuted){
+        s.queries.set(k,{q:query,done:true});if(outcome==='unavailable')s.failures++;
+        s.round++;if(gain){s.dry=0;}else{s.dry++;s.noGainSearches++;}
+      }
+      const expectedQuery=queryExecuted?s.next:undefined;
       const followed=expectedQuery?key(expectedQuery)===k:null;
       if(followed)s.next=undefined;
       else if(followed===false)s.deviations.push({expected:expectedQuery!,observed:query});
-      commit();return {status:'recorded',...meta(),queryExecuted:true,newInformationGained:gain>0,
+      commit();return {status:'recorded',...meta(),queryExecuted,newInformationGained:gain>0,
         added,upgraded,duplicates,followedProposedQuery:followed,
         ...(followed===false?{expectedFollowupQuery:expectedQuery,
           deviationWarning:'Observed query did not match the selected follow-up query; semantic equivalence is unknown and the selected follow-up remains unperformed.'}:{}),
-        ...(gain===0?{noNewEvidenceNotice:'Query was reported as executed, but yielded no new or upgraded receipts (repeated, empty, or unavailable data). Executing a query is not new evidence.'}:{}),
-        ...(s.dry>=2?{stoppingHint:'Last two reported searches added no new receipt. Stop if no decision-relevant gap; not proof of exhaustion.'}:{}),
+        ...(queryExecuted&&gain===0?{noNewEvidenceNotice:'Query was reported as executed, but yielded no new or upgraded receipts (repeated, empty, or unavailable data). Executing a query is not new evidence.'}:{}),
+        ...(queryExecuted&&s.dry>=2?{stoppingHint:'Last two reported searches added no new receipt. Stop if no decision-relevant gap; not proof of exhaustion.'}:{}),
         ...(facts.length?{factBasis:'Current answers guide this run. Prior preferences and inferences never remove candidates.'}:{}),proof:'host_report_only'};
     }
     if(x.step==='question'){
