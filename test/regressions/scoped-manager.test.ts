@@ -24,6 +24,7 @@ describe('explicit scoped lifecycle',()=>{
  it('installs, verifies a complete stdio round trip, updates and restores unrelated TOML bytes and mode',async()=>{
   const o=opts();const cfg=path.join(o.root,'.codex','config.toml');fs.mkdirSync(path.dirname(cfg));const bytes='# retain comment\nmodel = "nothing"\n[mcp_servers.other]\ncommand = "unaffected"\n';
   fs.writeFileSync(cfg,bytes,{mode:0o640});
+  if(process.platform!=='win32')fs.chmodSync(cfg,0o640);
   const d=await manage({...o,action:'install'});expect(d.ok).toBe(true);expect(d.smoke.tools).toContain('ariq_read_file');expect(d.smoke.networkRequestsBySmoke).toBe(0);expect(d.hostConversationVerified).toBe('not_tested');
   await manage({...o,action:'update'});await manage({...o,action:'uninstall'});expect(fs.readFileSync(cfg,'utf8')).toBe(bytes);if(process.platform!=='win32')expect(fs.statSync(cfg).mode&0o777).toBe(0o640);
  });
@@ -264,6 +265,7 @@ describe('explicit scoped lifecycle',()=>{
   fs.mkdirSync(path.dirname(cfgPath),{recursive:true});
   const initial={customFlag:true,mcpServers:{other:{command:'echo',args:['hi']}}};
   fs.writeFileSync(cfgPath,JSON.stringify(initial,null,2)+'\n',{mode:0o640});
+  if(process.platform!=='win32')fs.chmodSync(cfgPath,0o640);
 
   await manage({action:'install',host:'antigravity',scope:'user',root});
   const mid=JSON.parse(fs.readFileSync(cfgPath,'utf8'));
@@ -317,6 +319,7 @@ describe('explicit scoped lifecycle',()=>{
   fs.mkdirSync(path.dirname(cfgPath),{recursive:true});
   const initial='{"accountId":9007199254740993,\n "mcpServers":{"other":{"command":"foo","id":9007199254740995}}}\n';
   fs.writeFileSync(cfgPath,initial,{mode:0o640});
+  if(process.platform!=='win32')fs.chmodSync(cfgPath,0o640);
 
   const inst=await manage({action:'install',host:'antigravity',scope:'user',root});
   expect(inst.ok).toBe(true);
