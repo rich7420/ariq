@@ -11,7 +11,7 @@ export function feedbackProbe(base:string,streams:Stream[],previous:Iterable<str
   // Never strip restrictions, negations, quoted literals, private text, or search operators.
   if(!validateSearchQuery(base).allowed||!/^\p{L}[\p{L}\p{N} -]{1,130}$/u.test(base)||/(?:^|\s)(?:not|without|except|exclude|excluding|only|and|or|no|never|non-|non\s|-\S)/i.test(base))return null;
   const words=norm(base).split(' ').filter(Boolean);if(words.length>8)return null;
-  const anchor=words.find(w=>!common.has(w)&&w.length>=3);if(!anchor)return null;
+  if(!words.some(w=>!common.has(w)&&w.length>=3))return null;
   // Qualifier vocabulary is not exhaustively enumerable. Never discard unrecognized
   // modifiers (e.g. offline, low-memory, two-word product names or a platform).
   // Without a short, plain two-term technical seed there is no safe tightening.
@@ -33,7 +33,7 @@ export function feedbackProbe(base:string,streams:Stream[],previous:Iterable<str
     // of the last: e.g. subset / subsetting. Avoid shortening semantic constraints.
     const tail=words.at(-1)!;
     const variant=term.length>=4 && tail!==term && (tail===term+'s'||tail===term+'ing'||tail===term+term.slice(-1)+'ing'||tail===term+'ting'||tail===term+'ted');
-    const query=(variant?anchor:words.join(' '))+' '+term;
+    const query=(variant?words[0]!:words.join(' '))+' '+term;
     if(!seen.has(norm(query))&&validateSearchQuery(query).allowed)return {query,term,sources:[...owners.values()].sort().slice(0,3)};
   }
   return null;

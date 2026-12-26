@@ -44,3 +44,11 @@ it('rejects a restatement, keeps constraints and abstains rather than dropping l
  const f=[{lane:'x',hits:[seed('a',['subset']),seed('b',['subset'])]}];
  expect(feedbackProbe('font subsetting',f,[])?.query).toBe('font subset');
 });
+
+it('keeps the platform when a shared topic replaces the inflected last word',async()=>{
+ const {sessions,calls}=src();
+ const a=await sessions.call({activated:true,step:'start',topic:'windows spritesheets',strategy:'anchored',maxQueries:3});
+ await sessions.call({activated:true,step:'continue',runId:a.runId,skip:true});
+ expect(calls).toEqual(['windows spritesheets','windows spritesheets workflow','windows spritesheet']);
+ expect(feedbackProbe('windows spritesheets',st,['windows spritesheet'])).toBeNull();
+});
