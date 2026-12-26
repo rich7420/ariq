@@ -1,0 +1,30 @@
+{"ranking":[
+{"id":79294,"read":null,"query":"schema documentation html","A4":["microsoftdocs/sql-docs","status-20x/stylusdb-sql-base","evotecit/pswindocumentation","jeremykdev/sqlserverdatabasedocumentationgenerator","firebirdsql/firebird-documentation","gwalkey/sqltranscriptase","oraopensource/plsql-md-doc","myevolv-development-community/myevolvcode","highlightink/sqlmap-wiki-zhcn","z3z1ma/dbt-osmosis"],"proposed":["coveooss/json-schema-for-humans","mattyod/matic","pantharshit00/prisma-docs-generator","cloudflarearchive/json-schema-docs-generator","koedame/rails-mermaid_erd","larsreed/jsonschemadocs","ymmt2005/pbschema-lens","purcell/dbdoc","baune8d/ytt-schema-docs","jgkim/rdfs-toolchain"]},
+{"id":65090,"read":null,"query":"python write gedcom","A4":["gramps-project/gramps","gramps-project/gramps-web-api","mastership980/genealogy-py","dwdyer/familytree","thimxx/pygenealogical-tools","thearn/math-genealogy","gthole/gedgo","igormel81/genealogy-mcp","gramps-project/gramps-online","ztlxltl/familytreeview"],"proposed":["ianderso/gramps-evidence-mcp"]},
+{"id":32246,"read":null,"query":"desktop palette extractor","A4":["johnkorzhuk/grabient","jxnblk/palx","gka/palettes","simeongriggs/tints.dev","edelstone/material-palette-generator","meodai/poline","mbitson/mcg","royalfig/color-palette-generator","mayashavin/palette-generator","utk09-ncl/color-palette-generator"],"proposed":["demol1shed/palettemaker","farazfazelifar/paletteflow","amirtahanemati/color-palette-app","davitegoian/image-colour-palette-generator","honeymichael897/image-color-palette-extractor","sibsi/palette-ranking","accursedgalaxy/omarchy-auto-theme","zyrenking/palettes-generator","mohammadaboulela/any-palette","netspecs/3d-color-palette-matcher"]},
+{"id":83663,"read":null,"query":"golang sql engine","A4":["data-dog/go-sqlmock","pashagolub/pgxmock","gusaul/go-dynamock","greenmaskio/greenmask","go-rel/rel","khaiql/dbcleaner","clivern/peanut","aditya43/golang-101","allaboutapps/integresql","arthur404dev/gopportunities"],"proposed":["araddon/qlbridge","yugabyte/yb-voyager","yaoapp/gou","lissagreense/go4sql","chdb-io/chdb-go","turbot/steampipe-sqlite","chdb-io/chdb-go-bak","didiyudha/go-mysql","broady/gae-postgres","lytics/qlbridge"]},
+{"id":51303,"read":null,"query":"xpath cursor attributes","A4":["codeskyblue/uiautodev","amphro/xpath-viewer","jenkinsci/xpath-config-viewer-plugin","xmlexplorer/windows","reallau/appautoviewer","kobee1203/source-viewer-web-extension","fraserglynn/xpathviewer","jordajp/xpath-viewer-react","bubdm/xmlviewer","akirakayaba/economics-data-viewer"],"proposed":["hiteshsuthar01/ok-"]},
+{"id":25381,"read":2,"query":"terminal memory status","A4":["exelban/stats","openhoangnc/taskbar-stats","benroe/mmm-systemstats","enterprisedb/system_stats","tony/tmux-config","bjango/istatserverlinux","nmonvisualizer/nmonvisualizer","rocksdanister/system-stats-wallpaper","go-playground/stats","colinodell/python-qnapstats"],"proposed":["mixu/tmux-mem","khangzxrr/tmon","giriroushan/rawcode","mikasjp/awesome-claude-statusbar","p1xedge/status","gurujung/jupyterlab-codex-status","whiteknight07/clawd-dash","darkokuzmanovic/herdr-mods","fairyguest/ai-cli-session-monitor","tlamadon/herdr-hq"]},
+{"id":69967,"read":1,"query":"generate type guards","A4":["colinhacks/zod","standard-schema/standard-schema","code-hex/graphql-codegen-typescript-validation-schema","total-typescript/zod-tutorial","graphql-hive/graphql-inspector","ianstormtaylor/superstruct","arktypeio/arktype","open-circle/valibot","plexinc/papr","decs/typeschema"],"proposed":["rhys-vdw/ts-auto-guard","helios1138/graphql-typed-client","lucinyan/ts-known","degreet/nestgram","react-declarative/react-declarative","vhfmag/tsguard.macro","chibiblasphem/apollo-type-guards","tyankatsu0105/graphql-code-generator-plugin-typescript-typename-typeguards","hoodie/guardgen","emdgroup/tapir"]},
+{"id":85421,"read":1,"query":"webgpu buffer inspection","A4":["linkingooo/renderdoc-mcp","jiaboli-github/renderdoc-mcp","swately/phyriadfg","linkingooo/gpa-mcp","wsks-ui/unity-game-gpu-capture","deadly-pro/open-frame-gen","moebiussurfing/ofxsurfingcapturer_deprecated","ijemin/unity-ai-metal-gpu-capture-skill","openerairbags0g/shitframe","aamir-dev7/ghostframe"],"proposed":[]}
+],"grades":{
+ "25381/mixu/tmux-mem": "unshown",
+ "83663/araddon/qlbridge": "unshown",
+ "69967/rhys-vdw/ts-auto-guard": "full",
+ "25381/catppuccin/tmux": "unshown",
+ "51303/martinblech/xmltodict": "unshown",
+ "85421/obendidi/trackflow": "unshown",
+ "51303/jksinghpro/xsd-xpath-generator": "unshown",
+ "69967/michallytek/type-graphql": "unshown",
+ "79294/jeremykdev/sqlserverdatabasedocumentationgenerator": "unshown",
+ "85421/babysor/universalthroat": "unshown",
+ "25381/erikw/tmux-powerline": "unshown",
+ "83663/1602/jugglingdb": "unshown",
+ "79294/rust-lang/docs.rs": "unshown",
+ "51303/hiteshsuthar01/ok-": "unavailable",
+ "79294/coveooss/json-schema-for-humans": "unshown",
+ "65090/igormel81/gene_archive": "unshown",
+ "65090/ianderso/gramps-evidence-mcp": "unshown",
+ "83663/twitter-forks/mysql": "unshown",
+ "32246/demol1shed/palettemaker": "full"
+}}

@@ -1,0 +1,244 @@
+# When should ARIQ keep looking?
+
+**Nonempty results can hide a recoverable miss.** On 58 new questions
+all three ordinary GitHub queries returned candidates. They missed
+the repository linked by the accepted answer on 48 questions. Trying
+all seven remaining searches recovered ten of those links. Where all
+30 positions were filled, eight of 42 misses were recoverable.
+The counts apply to one set of queries and rankings.
+
+**Keep the current defaults.** None of the evidence below justifies
+automatically spending another request or asking a model to choose
+queries. This is an exploratory study for
+[issue 1](https://github.com/handsomepidian9527/ariq/issues/1).
+It changes no runtime, skill or search budget.
+
+[Plan](PLAN.md) · [Search results](RESULTS.md) ·
+[Documentation checks](READING-RESULTS.md) ·
+[Third reads](CONTINUE-RESULTS.md) ·
+[Fourth-query control](TERMS-RESULTS.md) · [Fresh requests](live/RESULTS.md) ·
+[Input hashes](SEALS.sha256)
+
+## A miss and a useful next search are different predictions
+
+A1 through A5 use short public queries. R1 through R5 repeat those
+terms with README text included. In the [original 100](HISTORY.md),
+switching A1 A2 A3 to R1 R2 R3 added 14 links and lost five. All 21
+pages responsible for those 14 recoveries had a nonempty ordinary
+counterpart. Retrying only empty queries added 233 names but no link.
+Four of the 14 questions did have a different empty query. These
+observations informed the new test.
+
+The new comparison allocated 19 extra R2 requests across the 58
+eligible questions. It gave priority to tasks whose ordinary results
+overlapped least. The [allocation](RESULTS.md#which-questions-get-one-more-r2-search)
+recovered **0.59 links in expectation** over ties. Uniform allocation
+recovered **0.66**. Thirty-two questions tied for first. The rule
+missed the only R2 recovery that would enter the top 15.
+
+Only two targets were recoverable via R2. Even perfect allocation
+would beat uniform by at most 1.35 links, below the planned two.
+The rule did not advance. There is too little information to judge
+whether a better predictor could help elsewhere. In the
+[diagnostic](RESULTS.md#ranking-a-miss-and-ranking-a-recovery),
+the distinct-name fraction ranked missing targets with AUC 0.72
+but ranked recoveries among those misses with AUC 0.38. The model's
+recovery score added 0.50 expected links under the same budget.
+
+[Replaying the actual exploration service](RESULTS.md#exploration-receipt-replay)
+with a simulated host gave an especially clear failure of discrimination.
+At the third search, every session reported `newInformationGained`.
+Only two of the 48 outstanding misses were recovered on R2. The
+flag correctly tracked new leads under this encoding. It offered no
+variation for allocating the next call. There were no upgrades or
+source inspections in this replay.
+
+## What the search budget bought
+
+On the [59 complete questions](RESULTS.md#exposure-by-budget), three
+fixed searches A1 R2 R3 put 14 linked repositories in the first 15.
+Three ordinary queries put nine there. Seven entered and two left.
+The measured top-15 rate for a local Qwen3-0.6B selector was 14.07%,
+against 23.73% for the fixed mix. The question-level difference was
+−9.66 percentage points with a descriptive paired 95% bootstrap
+interval of −16.78 to −3.56. The fixed order took no model calls.
+
+The model selected among ten prepared searches. Ten fresh starts
+taking one action each used only 3.92 distinct keys per question on
+average. They exposed a target on 11 of 59 questions. Ten steps
+without replacement covered every key and exposed 20. The 39 other
+targets were outside all recorded pages. More permutations of this
+menu cannot expose those targets. Each question has just one historical
+target. This design cannot tell us whether a search that already hit
+it missed a better solution.
+
+For example, only R3 returned the linked project for the Go database
+question (83663). The selector found it in 1, 5, 7 and 10 of ten
+trajectories at depths 1, 3, 5 and 10. A uniformly shuffled menu would
+expose it with probability 10%, 30%, 50% and 100% respectively.
+See the per-question `cases` in the [depth replay](depth.mjs).
+
+The [live control](live/RESULTS.md) made 264 requests on four other
+questions. Only one target appeared. On that question the selector
+found it in 0, 1, 2 and 3 of three fresh runs per budget. The fixed mix
+found it all three times at budget three. Ten first actions sampled only
+three different keys and missed both versions of `css print pdf`, where
+the target ranked first. The three rounds may have shared a cache or
+index. They do not add twelve independent questions to the main sample.
+
+## What two inspections can change
+
+[Eight checks](READING-RESULTS.md) required an operation and a
+constraint in the same pinned README excerpt. The ordinary strategy
+met both requirements on three tasks. The mixed strategy did so on
+two. Just one of the four qualifying projects was a historical link.
+
+- On [25381](READING-RESULTS.md#question-25381), ten searches missed
+  the linked repository. The second ordinary read described a tmux
+  memory display that refreshes periodically. Replacing that read with
+  a new project from a fourth search lost the only qualifying excerpt.
+- On [83663](READING-RESULTS.md#question-83663), the mixed list showed
+  the accepted repository in position 12. Two reads still gave no
+  evidence of executing MySQL syntax on in-memory tables from Go.
+- On [69967](READING-RESULTS.md#question-69967), neither shortlist
+  showed the accepted link. Both read a different project whose
+  transformer derives a runtime validator from a TypeScript type.
+
+## Where should the third read go?
+
+In the [follow-up](CONTINUE-RESULTS.md), a reader with no grades or
+answer key identified the same three supported tasks and five gaps.
+No additional task met both requirements by reading the third ordinary
+name or by using R3. Even the best pair of R3 requests gained nothing.
+The allocation comparison has no positive outcomes to rank.
+
+A new query targeting the missing requirement added one documented
+match over the first two reads. A second case remains unresolved
+after a failed revision lookup. Under the same four searches and
+three reads per task, the previously planned A4 query added none.
+
+On [the color extraction question](TERMS-RESULTS.md#four-ways-to-search-for-a-desktop-palette-tool),
+`desktop palette extractor` ranked PaletteMaker first. The project
+had three stars and appeared on none of the ten earlier pages.
+Dropping `desktop` or switching `extractor` to `generator` put it
+outside the first ten. Two details limit what this example tells us.
+
+- An independent writer given only the requirements and planned
+  queries chose the **same words**. Across the eight questions the
+  writers tied on first qualifying documents even though their terms
+  differed on six tasks. This example needs no feedback to explain
+  how those words could be chosen.
+- The project ranked **sixth after merging**. Reading the first new
+  page result brought it into view. Taking the next unread project
+  on the merged list would have returned the original third choice
+  on all five gaps. The desktop app documents an adjustable limit,
+  up to 48 colors. The [source check](TERMS-RESULTS.md#selected-source-check-outside-scoring)
+  leaves Windows 10 operation and full task fit unverified.
+
+Reserving a read for the last page can also cost a match. On the
+[58-question name replay](TERMS-RESULTS.md#historical-names-under-the-same-reading-budget)
+reading the third ordinary result added two historical links. Spending
+another search on R3 and taking its first unread result added two
+**different** links. This is a post hoc comparison on exposed tasks.
+
+A useful next test would hold the queries and reading budget fixed
+on unseen tasks and compare the next merged result with the first
+unread result on a constraint-specific page. Include the cheaper
+option of reading on without another search. Score any qualifying
+project against a predefined operation and a non-negotiable limit,
+then check the behavior separately before recommending it.
+
+## What was measured
+
+- **Exposure.** For one question and one search budget, count how often
+  the linked repository appeared in any returned page. Average the ten
+  trajectories within a question first. This is conditional on a fixed
+  menu of queries and a captured set of rankings. The [live control](live/PLAN.md)
+  makes fresh requests on a separate set of questions.
+- **Visibility.** At three searches, apply ARIQ's standard merge and
+  ask whether that name survives in the first 15. A fourth page can
+  add a match to the union while pushing another match off the list.
+- **Evidence.** In [eight selected cases](READING.md), two README
+  excerpts per strategy can earn credit for a documented operation
+  with a required constraint. Any qualifying project counts.
+- **Decision.** Whether a developer knew an approach, expected it or
+  changed their plan remains unmeasured. A search trace alone cannot
+  answer these questions.
+
+[Retrievability](https://www.dcs.gla.ac.uk/~leif/papers/azzopardi2008retrievability.pdf)
+motivates varying the query and rank cutoff. For allocation, the
+question is how much the next request adds at a fixed cost. This is
+related to [budget-aware retrieval](https://arxiv.org/abs/2607.24010)
+with a different outcome, exposure of a particular repository.
+The [confidence check](CONFIDENCE.md) asks about two retrieval events.
+It does not test whether a model [knows its own answers](https://www.anthropic.com/research/language-models-mostly-know-what-they-know)
+or whether a developer [found something unexpected](https://will-qianzhao.github.io/pubs/kotkov2018sac.pdf).
+
+## Reproduce the scores offline
+
+Run from the repository root with Node 22.22 or 24. The scorers need no GitHub
+access, model weights or API keys. The last two commands run the
+controls with project dependencies installed and Python 3.13 respectively.
+
+```sh
+d=evals/unknown-unknowns/discovery
+(cd "$d" && shasum -a 256 -c SEALS.sha256)
+for script in replay next receipts confidence depth reading continue terms live/score; do
+  node --experimental-transform-types "$d/$script.mjs"
+done
+npm test -- test/evals/discovery
+python3 -B "$d/test_model.py"
+```
+
+The [retrospective](HISTORY.md) uses the older checked-in archives.
+The new [queries](queries.json) and [answers](answers.json) share sample order.
+Use the IDs in `https://softwarerecs.stackexchange.com/q/ID` for questions
+and `https://softwarerecs.stackexchange.com/a/ID` for answers.
+The three numbered page files follow the [shortlist format](../shortlist/README.md#reproduce-without-network-access).
+They retain the fields needed to replay ranking, omitting free text.
+The [order file](orders.json) records ten trajectories per complete question.
+Each two-character pair is a page key. `first` takes the first displayed
+option at every step. `choices` records zero-based sampled positions.
+The [predictions](predictions.json) are signed logit differences and input
+lengths. The [grades](grades.json) are keyed by question and repository.
+The [continuation file](continuations.json) lists questions in the reader's
+priority order. Each record gives the chosen read or null, a proposed
+query and the two fresh name lists or failure statuses. The accompanying
+grades cover only newly read pairs. The [terms file](terms.json) uses
+the same compact tuples as the original pages. Each question uses a
+new query in `before` and the earlier reader's query from the continuation
+file. They share one page when the query strings match. The [live
+runs](live/pages.json) use newly collected pages on separate questions.
+None of these scores re-runs a search or asks a model to answer the post.
+
+## Optional collection
+
+The collector sends the public queries for the 60-question study to
+GitHub. The second command exports the saved responses. Use one writer,
+a fresh journal directory and an empty output directory outside the
+checkout. Set `journal` and `out` to these paths first. A restart
+against the same journal attempts only unsent slots. A started request
+remains spent. No results are replaced.
+
+```sh
+node --experimental-transform-types "$d/collect.mjs" "$journal"
+node --experimental-transform-types "$d/snapshot.mjs" "$journal" "$out"
+```
+
+Live results can change. Use an isolated copy of the study and generate
+new decisions and grades for any changed inputs. The optional
+[selector](model.py) expects a local MLX model directory, an unused
+output path for traces and `HF_HUB_OFFLINE=1`. See the recorded
+[environment](RESULTS.md#inputs-and-timing) for versions. Supply a JSON
+array of objects with zero-based
+`index` in the frozen task list, question `id`, public `title`,
+five `queries`, and `pages` mapping the ten keys to ranked names
+in recorded case. Omit incomplete blocks and all answer labels.
+[Compaction](compact.py) checks retained choices against their logits
+and seed streams. Exact regeneration needs the original titles, runtime
+and private traces. They are outside this repository.
+
+```sh
+HF_HUB_OFFLINE=1 python3 -B "$d/model.py" "$model" "$inputs" "$traces"
+python3 -B "$d/compact.py" "$out" "$inputs" "$traces"
+```
