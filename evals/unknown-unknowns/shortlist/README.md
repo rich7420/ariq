@@ -7,7 +7,8 @@ often as it lost. The gain of 3.23 percentage points fell short of six, and the
 paired p of 0.508 exceeded 0.05. A useful effect remains possible.
 
 [Recorded results and five cases](RESULTS.md) · [Plan](PLAN.md) ·
-[Input hashes](SEALS.sha256) · [Earlier comparison](../RESULTS.md)
+[Input hashes](SEALS.sha256) · [Earlier comparison](../RESULTS.md) ·
+[Owner comparison](OWNERS.md)
 
 The earlier study suggested keeping the first ordinary query and searching
 README text as well on the next two. Counting all returned names can give

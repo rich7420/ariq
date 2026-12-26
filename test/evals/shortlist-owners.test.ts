@@ -2,6 +2,10 @@ import {expect, it} from 'vitest';
 import {mergeResults, type Candidate} from '../../src/domain/candidate.ts';
 // @ts-expect-error plain JavaScript evaluation script without type declarations
 import {compareOwners, diversify} from '../../evals/unknown-unknowns/shortlist/owners.mjs';
+// @ts-expect-error plain JavaScript evaluation script without type declarations
+import {readStudy} from '../../evals/unknown-unknowns/shortlist/study.mjs';
+// @ts-expect-error plain JavaScript evaluation script without type declarations
+import {pairedCases, readRecords} from '../../evals/unknown-unknowns/shortlist/score.mjs';
 
 const repo = (name: string, stars = 1): Candidate => ({
   name, stars, description: 'useful', topics: [], archived: false, url: '', pushedAt: '', license: null, language: null,
@@ -54,4 +58,17 @@ it('shows the cost when one owner publishes both a library and the requested nar
   const cases = ['a/cli', 'h/new'].map((target, id) => ({id, want: new Set([target]), batches}));
   expect(compareOwners(cases, 'A', 'quick')).toMatchObject({duplicates: [0, 1], extraOwners: 2, losses: [0], wins: [1]});
   expect(compareOwners(cases, 'A', 'standard')).toMatchObject({duplicates: [0, 1], changes: [], wins: [], losses: []});
+});
+
+it('shows which page mix drops the linked CLI on the recorded screenshot question', () => {
+  const study = readStudy();
+  const {cases} = pairedCases(study, readRecords(study.seal));
+  const ordinary = compareOwners(cases, 'A', 'standard');
+  expect(ordinary).toMatchObject({extraOwners: 26, wins: [], losses: [16422]});
+  expect(ordinary.changes).toContainEqual({id: 16422, swaps: expect.arrayContaining([{
+    deferred: 'sindresorhus/pageres-cli', fromRank: 12, promoted: 'swizec/lambda-screenshot-as-a-service',
+    atRank: 16, reason: 'repeated_owner',
+  }])});
+  expect(compareOwners(cases, 'Mixed', 'standard')).toMatchObject({extraOwners: 37, wins: [], losses: []});
+  expect(compareOwners(cases, 'R', 'quick')).toMatchObject({extraOwners: 13, wins: [], losses: [16422]});
 });
