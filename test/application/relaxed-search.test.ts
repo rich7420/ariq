@@ -438,6 +438,7 @@ describe('bounded relaxation of zero-hit repository queries', () => {
     expect(requests).toHaveLength(1);
     expect(v.queryOutcomes[0]!.relaxed).toBeUndefined();
     expect(v.gaps.join(' ')).toContain('Skipped 1 eligible zero-hit broader retry(ies)');
+    expect(v.gaps.join(' ')).not.toContain('No GitHub matches across');
     expect(v.gaps.join(' ')).toContain('request budget exhausted');
     expect(v.budget.sessionGaps?.join(' ')).toContain('Skipped 1 eligible zero-hit broader retry(ies)');
     expect(v.budget.sessionGaps?.join(' ')).toContain('request budget exhausted');
@@ -454,6 +455,7 @@ describe('bounded relaxation of zero-hit repository queries', () => {
     const v = await searchRepos({ source, budget }, { queries: [LONG], relaxEmpty: true });
     expect(v.queryOutcomes[0]!.relaxed).toBeUndefined();
     expect(v.gaps.join(' ')).toContain('Skipped 1 eligible zero-hit broader retry(ies)');
+    expect(v.gaps.join(' ')).not.toContain('No GitHub matches across');
     expect(v.gaps.join(' ')).toContain('active time budget reached');
     expect(v.budget.sessionGaps?.join(' ')).toContain('Skipped 1 eligible zero-hit broader retry(ies)');
     expect(v.budget.sessionGaps?.join(' ')).toContain('active time budget reached');
@@ -468,6 +470,7 @@ describe('bounded relaxation of zero-hit repository queries', () => {
     const queries = ['aa bb cc dd', 'aa bb cc ee', 'ff gg hh ii', 'jj kk ll mm', 'nn oo pp qq'];
     const v = await searchRepos({ source, budget: standard() }, { queries, relaxEmpty: true });
     expect(v.gaps.join(' ')).toContain('Skipped 1 eligible zero-hit broader retry(ies)');
+    expect(v.gaps.join(' ')).not.toContain('No GitHub matches across');
     expect(v.gaps.join(' ')).toContain('per-call retry cap of 3 reached');
   });
 });
