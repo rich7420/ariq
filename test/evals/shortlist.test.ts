@@ -98,6 +98,23 @@ function sample(n = 1) {
 }
 
 describe('shortlist replay', () => {
+  it('reproduces the recorded recovery counts and paired standard result', () => {
+    const study = readStudy();
+    const result = score(study, readRecords(study.seal));
+    expect(result).toMatchObject({
+      n: 93, decision: 'threshold_not_met', missing: [], unusable: [],
+      counts: {empty: 3, nonempty: 555, missing: 0, interrupted: 0, failed: 0, partial: 0},
+    });
+    expect(result.standard.Mixed).toMatchObject({
+      wins: [86790, 53714, 3653, 30534, 35560, 32093], losses: [81417, 28378, 19731], net: 3, p: 0.5078125,
+    });
+    for (const [view, counts] of Object.entries({
+      standard: [25, 28, 26], union10: [27, 31, 27], quick: [19, 21, 20], union5: [23, 28, 25],
+    })) {
+      expect(['A', 'Mixed', 'R'].map(arm => result[view][arm].hits.length)).toEqual(counts);
+    }
+  });
+
   it('rejects snapshot halves from different runs of the same study', () => {
     const dir = mkdtempSync(join(tmpdir(), 'shortlist-'));
     try {
