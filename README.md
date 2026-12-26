@@ -310,10 +310,16 @@ See [docs/platform-compatibility.md](./docs/platform-compatibility.md) and [docs
 | `Owned files or registration modified/missing` | You edited a managed skill, runtime, or MCP entry | Revert your edit or reconcile/remove manually so your changes are not lost. |
 | Codex project `doctor --host-cli` exits `2` | Codex keeps project `.codex/config.toml` inactive until trusted | Mark the project trusted inside Codex CLI itself, or use `--scope user` if you explicitly want user-wide registration. |
 | `Antigravity MCP configuration is user-scoped` | Passed `--host antigravity --scope project` | Use `--host antigravity --scope user` explicitly for MCP + skill, or `npm run install:agy` for project-only skills. |
-| GitHub `rate_limited` status | Anonymous hourly quota (60/hr per IP), Search API per-minute limit, or GitHub secondary rate limit reached | Wait for reset, or configure a public-only read-only Fine-grained PAT via `ARIQ_GITHUB_TOKEN` or `~/.config/ariq/token`, **remove `ARIQ_ANONYMOUS=1`**, and **restart the MCP server or AI host** before retrying (note: Search and secondary limits can still apply when authenticated). |
+| GitHub `rate_limited` status | GitHub quota exhausted or a secondary limit is active | Wait for the indicated retry time. For a secondary limit, pause even if you have a token. See [GitHub’s retry guidance](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit). |
 | `Repository not available: it was not found, or GitHub did not confirm that it is public` | Misspelled name, a private or internal repository, or visibility information from GitHub that is missing or contradictory | Check the name. ARIQ reads public repositories only, and does not say which case applies. |
 | Stale `.ariq-scoped-manager.lock` | Previous install/update crashed or received `SIGKILL` | Check no `ariq` process is running, inspect the target files, then delete the lock file manually. |
 | `node scripts/demo.mjs` fails on unpacked `.tgz` | `demo.mjs` imports `@modelcontextprotocol/sdk` (not bundled in `.tgz`) | Run the zero-dependency `node scripts/explore.mjs` instead, or run `npm ci` from a source clone before `npm run demo`. |
+
+### Interrupted repository searches in a source build
+
+- In `deep` mode, ARIQ can warn about low quota using headers from previous responses. The check adds no HTTP request and works anonymously.
+- When GitHub sends both `Retry-After` and a reset time for an exhausted quota, ARIQ uses the later deadline.
+- If `ariq_search_repos` returns a `continuation`, check `reason` and `nextStep`. Use `remaining.queries` for the next search once the limit allows it. The checkpoint stays in the response. Restarting the server still loses the in-memory `ariq_explore` session.
 
 ---
 
@@ -357,11 +363,6 @@ Key open research & engineering tracks (tracked in [docs/community/issue-drafts/
 8. Multi-source read-only research adapters (docs, papers, package registries)
 9. Real-world human-centered evaluation harness
 10. Live MCP host compatibility matrix across Claude Code, Codex, and Antigravity
-
-### Planned Engineering Backlog (Not Yet Implemented)
-- **Deep-mode preflight quota check:** Inspect cached `X-RateLimit-*` headers (and optionally `GET /rate_limit`, which does not count against primary limits but can still hit secondary limits if called excessively ([GitHub Docs](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api))) before `deep` sessions and warn early when remaining quota is below session budget — without blocking anonymous use.
-- **Actionable rate-limit prompts:** Clearly distinguish primary hourly exhaustion vs. Search/secondary rate limits, show reset timestamps when available, and point to public-only Fine-grained PAT setup (including removing `ARIQ_ANONYMOUS=1`).
-- **Interrupt-safe checkpoint & resume:** Allow continuing a `rate_limited` or `budget_capped` research session without repeating completed lookups while preserving ARIQ's zero-disk-write-by-default guarantee (e.g., via explicit opt-in continuation state or copyable handoff checkpoints).
 
 ---
 

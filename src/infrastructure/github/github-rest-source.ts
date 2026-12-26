@@ -764,22 +764,24 @@ export class GitHubRestSource implements RepositorySource {
 
   private extractResetDate(response: Response): Date | null {
     const retryAfter = response.headers.get('retry-after');
+    let retryAt: Date | null = null;
     if (retryAfter !== null) {
       const secs = Number(retryAfter);
-      if (Number.isFinite(secs) && secs >= 0) {
+      if (retryAfter.trim() && Number.isFinite(secs) && secs >= 0) {
         const d = new Date(this.clock.now() + secs * 1000);
-        if (Number.isFinite(d.getTime())) return d;
+        if (Number.isFinite(d.getTime())) retryAt = d;
       }
+      if (response.headers.get('x-ratelimit-remaining') !== '0') return retryAt;
     }
     const resetHeader = response.headers.get('x-ratelimit-reset');
     if (resetHeader !== null) {
       const epochSecs = Number(resetHeader);
       if (Number.isFinite(epochSecs) && epochSecs > 0) {
         const d = new Date(epochSecs * 1000);
-        if (Number.isFinite(d.getTime())) return d;
+        if (Number.isFinite(d.getTime()) && (!retryAt || d > retryAt)) return d;
       }
     }
-    return null;
+    return retryAt;
   }
 }
 

@@ -309,10 +309,16 @@ npm run uninstall:codex -- --target /path/to/your-project
 | `Owned files or registration modified/missing` | 已手動修改過受管的 Skill、runtime 或 MCP 項目 | 還原修改或手動整合移除，避免遺失你的調整。 |
 | Codex project `doctor --host-cli` 回傳 `2` | Codex 對未信任專案會忽略 `.codex/config.toml` | 請在 Codex CLI 內信任該專案，或改用 `--scope user`。 |
 | `Antigravity MCP configuration is user-scoped` | 傳入 `--host antigravity --scope project` | MCP 註冊請明確改用 `--host antigravity --scope user`，或僅用 `npm run install:agy` 安裝專案 Skill。 |
-| GitHub 回傳 `rate_limited` | 匿名每小時配額（依 IP 計 60 次）、Search API 每分鐘限額或 GitHub 次級限流 | 等待重置後重試，或改用僅公開唯讀的 Fine-grained PAT（`ARIQ_GITHUB_TOKEN` 或 `~/.config/ariq/token`）、**移除 `ARIQ_ANONYMOUS=1`**，並**重新啟動 MCP 伺服器或 AI 宿主**後再重試（授權後仍可能觸發搜尋或次級限流）。 |
+| GitHub 回傳 `rate_limited` | GitHub 配額用完或觸發次級限流 | 等到指定時間再試。遇到次級限流時，即使有權杖也要暫停。詳見 [GitHub 重試指引](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#exceeding-the-rate-limit)。 |
 | `Repository not available: it was not found, or GitHub did not confirm that it is public` | 名稱拼錯、該 repo 為私有或內部，或 GitHub 回傳的可見性資訊缺漏或矛盾 | 請檢查名稱。ARIQ 只讀取公開 repo，也不會說明是哪一種情況。 |
 | 殘留 `.ariq-scoped-manager.lock` | 前次安裝／更新異常中斷或被 `SIGKILL` | 確認無執行中的 `ariq` 程序並檢查目標檔案後，手動移除 lock 檔。 |
 | 直接對解壓 `.tgz` 跑 `node scripts/demo.mjs` 失敗 | `demo.mjs` 引用未隨 `.tgz` 打包的 `@modelcontextprotocol/sdk` | 改執行零相依的 `node scripts/explore.mjs`，或在原始碼 clone 執行 `npm ci` 後再跑 `npm run demo`。 |
+
+### 從原始碼建置時，如何接續中斷的儲存庫搜尋
+
+- 在 `deep` 模式下，ARIQ 可依先前回應的標頭提醒配額不足。預檢不會額外發出 HTTP 請求，匿名使用也能收到提醒。
+- 如果 GitHub 同時提供 `Retry-After` 與已耗盡配額的重置時間，ARIQ 會取較晚的時間。
+- 若 `ariq_search_repos` 回傳 `continuation`，先看 `reason` 和 `nextStep`，等限制解除後用 `remaining.queries` 接續搜尋。續查資訊只留在回應中。重啟伺服器仍會失去記憶體中的 `ariq_explore` 工作階段。
 
 ---
 
@@ -356,11 +362,6 @@ ARIQ 想解決三種截然不同的資訊缺口：
 8. 多來源唯讀研究配接器（文件、論文、套件庫）
 9. 貼近真實開發者的評估基準
 10. Claude Code、Codex、Antigravity 真實宿主相容性矩陣
-
-### 規劃中的工程 Backlog（尚未實作）
-- **Deep 模式額度預檢：** 進入 `deep` 工作階段前，先檢查已快取的 `X-RateLimit-*` 回應標頭（必要時可選呼叫不計入主額度的 `GET /rate_limit`，但頻繁呼叫仍可能觸發次級限流，[GitHub Docs](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)），剩餘配額低於本輪預算時提前提醒，且不阻擋匿名體驗。
-- **可操作之限流提示：** 發生限流時明確區分主額度耗盡與搜尋／次級限流，於 GitHub 有提供時顯示重置時間，並提示改用僅公開唯讀 Fine-grained PAT 及移除 `ARIQ_ANONYMOUS=1`。
-- **中斷後斷點續查：** 在 `rate_limited` 或 `budget_capped` 中斷後支援銜接既有進度而不重跑已完成查詢，同時嚴守 ARIQ「預設零寫檔」原則（例如以顯式啟用的續查狀態或可複製交接檢查點承接）。
 
 ---
 
