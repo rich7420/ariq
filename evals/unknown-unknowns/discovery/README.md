@@ -17,7 +17,7 @@ It changes no runtime, skill or search budget.
 [Documentation checks](READING-RESULTS.md) ·
 [Third reads](CONTINUE-RESULTS.md) ·
 [Fourth-query control](TERMS-RESULTS.md) · [Fresh requests](live/RESULTS.md) ·
-[Input hashes](SEALS.sha256)
+[Naming controls](naming/RESULTS.md) · [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
 
@@ -85,6 +85,19 @@ found it all three times at budget three. Ten first actions sampled only
 three different keys and missed both versions of `css print pdf`, where
 the target ranked first. The three rounds may have shared a cache or
 index. They do not add twelve independent questions to the main sample.
+
+## Can the model name what it sees?
+
+In [free responses](naming/RESULTS.md), Qwen3-0.6B produced no exact
+historical matches from titles, from titles plus the first 15 names,
+or from those names alone. Choosing the first name would match on
+four of the 59 questions, one after removing the three slug cases.
+
+The model also failed all ten attempts to copy a supplied identifier.
+After changing the format instruction it abstained on every copy
+attempt. We cannot use the zeros to estimate how many solutions
+the model knew. A list can contain an answer while the response
+still fails to name it.
 
 ## What two inspections can change
 
@@ -177,17 +190,19 @@ or whether a developer [found something unexpected](https://will-qianzhao.github
 ## Reproduce the scores offline
 
 Run from the repository root with Node 22.22 or 24. The scorers need no GitHub
-access, model weights or API keys. The last two commands run the
-controls with project dependencies installed and Python 3.13 respectively.
+access, model weights or API keys. The tests use the project dependencies
+and Python 3.13.
 
 ```sh
 d=evals/unknown-unknowns/discovery
 (cd "$d" && shasum -a 256 -c SEALS.sha256)
-for script in replay next receipts confidence depth reading continue terms live/score; do
+(cd "$d/naming" && shasum -a 256 -c SEALS.sha256)
+for script in replay next receipts confidence depth reading continue terms live/score naming/replay; do
   node --experimental-transform-types "$d/$script.mjs"
 done
 npm test -- test/evals/discovery
 python3 -B "$d/test_model.py"
+python3 -B "$d/naming/test_naming.py"
 ```
 
 The [retrospective](HISTORY.md) uses the older checked-in archives.
@@ -209,7 +224,9 @@ the same compact tuples as the original pages. Each question uses a
 new query in `before` and the earlier reader's query from the continuation
 file. They share one page when the query strings match. The [live
 runs](live/pages.json) use newly collected pages on separate questions.
-None of these scores re-runs a search or asks a model to answer the post.
+The [naming records](naming/RESULTS.md#capture-and-replay) store response
+statuses and hashed paths. None of these scores re-runs a search or asks
+a model to answer the post.
 
 ## Optional collection
 
