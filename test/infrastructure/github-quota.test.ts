@@ -78,6 +78,36 @@ describe('GitHub quota header tracking and deep-mode preflight', () => {
     expect(anon.getQuotaSnapshot().buckets.anonymous_search).toMatchObject({ limit: 10, remaining: 6, used: 4 });
   });
 
+  it.each([
+    { remaining: 0, retry: '2', reset: 90, wait: 90 },
+    { remaining: 0, retry: '90', reset: 2, wait: 90 },
+    { remaining: 4, retry: '15', reset: 90, wait: 15 },
+    { remaining: 4, retry: '', reset: 90, wait: 60 },
+  ])('honors both applicable retry deadlines for %o', async ({ remaining, retry, reset, wait }) => {
+    const sleeps: number[] = [];
+    let calls = 0;
+    const source = new GitHubRestSource({
+      version: 'fixture',
+      clock: { now: () => NOW, sleep: async ms => { sleeps.push(ms); } },
+      fetch: async () => {
+        calls += 1;
+        return Response.json({}, {
+          status: 429,
+          headers: { ...hdrs(10, remaining, 10 - remaining, 'search', NOW / 1000 + reset), 'retry-after': retry },
+        });
+      },
+    });
+    const result = await searchRepos(
+      { source, budget: new BudgetTracker('standard', { ...DEPTH_PRESETS.standard }) },
+      { queries: ['csv'] },
+    );
+    const deadline = new Date(NOW + wait * 1000).toISOString();
+    expect(sleeps).toEqual([]);
+    expect(calls).toBe(1);
+    expect(result.continuation).toMatchObject({ reason: 'github_secondary_rate_limit', retryAfter: deadline });
+    expect(result.queryOutcomes[0]?.resetAt).toBe(deadline);
+  });
+
   it('distinguishes secondary rate limits from primary quota and ARIQ session budgets without switching tokens', async () => {
     const authFlags: boolean[] = [];
     const source = new GitHubRestSource({
