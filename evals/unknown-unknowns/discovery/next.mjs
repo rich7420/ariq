@@ -1,5 +1,5 @@
 import {pathToFileURL} from 'node:url';
-import {loadCases, names, noSlug, ordinary, visibility} from './pages.mjs';
+import {loadCases, menu, mixed, names, noSlug, ordinary, scoped, visibility} from './pages.mjs';
 import {signals, weights} from './replay.mjs';
 
 const actions = ['R1', 'R2', 'R3', 'A4'];
@@ -112,7 +112,34 @@ export function evaluate(cases) {
     primary, decision, ...comparisons(rows)};
 }
 
+export function coverage(rows) {
+  const views = rows.map(row => ({
+    minimum: Math.min(...ordinary.map(key => row.pages[key].candidates.length)),
+    A: visibility(row, ordinary),
+    R: visibility(row, scoped.slice(0, 3)),
+    mixed: visibility(row, mixed.slice(0, 3)),
+    any: menu.some(key => names(row.pages[key]).some(name => row.want.has(name))),
+  }));
+  const group = minimum => {
+    const subset = views.filter(r => r.minimum >= minimum);
+    return {
+      n: subset.length, ordinary: count(subset, r => r.A.hit),
+      recoveredByR: count(subset, r => !r.A.hit && r.R.hit),
+      recoveredByAny: count(subset, r => !r.A.hit && r.any),
+      never: count(subset, r => !r.any),
+    };
+  };
+  const pair = (arm, field) => {
+    const bucket = (a, b) => count(views, r => r.A[field] === a && r[arm][field] === b);
+    return {both: bucket(1, 1), added: bucket(0, 1), lost: bucket(1, 0), neither: bucket(0, 0)};
+  };
+  const compare = arm => ({union: pair(arm, 'hit'), top15: pair(arm, 'shown')});
+  return {complete: group(0), nonempty: group(1), filled30: group(10), R: compare('R'), mixed: compare('mixed')};
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const {rows, ...traffic} = loadCases();
-  console.log(JSON.stringify({traffic, all: evaluate(rows), withoutSlug: evaluate(rows.filter(noSlug))}, null, 2));
+  console.log(JSON.stringify({
+    traffic, all: evaluate(rows), withoutSlug: evaluate(rows.filter(noSlug)), coverage: coverage(rows),
+  }, null, 2));
 }

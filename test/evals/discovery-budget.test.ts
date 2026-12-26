@@ -2,7 +2,7 @@ import {expect, it} from 'vitest';
 // @ts-expect-error offline JavaScript replay
 import {blocks, menu, mixed} from '../../evals/unknown-unknowns/discovery/pages.mjs';
 // @ts-expect-error offline JavaScript replay
-import {allocation, evaluate, outcomes} from '../../evals/unknown-unknowns/discovery/next.mjs';
+import {allocation, coverage, evaluate, outcomes} from '../../evals/unknown-unknowns/discovery/next.mjs';
 // @ts-expect-error offline JavaScript replay
 import {analyze, chance, uniform} from '../../evals/unknown-unknowns/discovery/depth.mjs';
 // @ts-expect-error offline JavaScript replay
@@ -15,6 +15,20 @@ function task(id: number, hits: string[], rank = 1) {
     Array.from({length: 10}, (_, i) => item(hits.includes(key) && i + 1 === rank ? target : key + '/repo' + i))}]));
   return {id, want: new Set([target]), pages};
 }
+
+it('separates rank cutoffs, overlapping recoveries and short ordinary pages', () => {
+  const short = task(2, ['A5']), empty = task(4, []);
+  short.pages.A1.candidates.pop();
+  empty.pages.A3.candidates.length = 0;
+  const result = coverage([task(1, ['R3'], 10), short, task(3, ['A2']), empty]);
+  expect(result.complete).toEqual({n: 4, ordinary: 1, recoveredByR: 1, recoveredByAny: 2, never: 1});
+  expect(result.nonempty).toMatchObject({n: 3, recoveredByAny: 2, never: 0});
+  expect(result.filled30).toMatchObject({n: 2, recoveredByAny: 1});
+  expect(result.mixed).toEqual({
+    union: {both: 0, added: 1, lost: 1, neither: 2},
+    top15: {both: 0, added: 0, lost: 1, neither: 3},
+  });
+});
 
 it('keeps a successful empty page but excludes incomplete blocks without replacement', () => {
   const answers = [1, 2, 3].map(id => ({id, repo: target + id}));
