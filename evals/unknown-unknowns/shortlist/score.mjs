@@ -72,9 +72,13 @@ export function pairedCases({pages, answers}, records) {
   return {counts, missing: [...missing], unusable: [...unusable], cases};
 }
 
+export function prefixes(batches, depth) {
+  const size = depth === 'quick' ? 5 : 10;
+  return batches.map(({query, candidates}) => ({query, candidates: candidates.slice(0, size)}));
+}
+
 export function project(batches, depth) {
-  const quick = depth === 'quick';
-  const sliced = batches.map(({query, candidates}) => ({query, candidates: candidates.slice(0, quick ? 5 : 10)}));
+  const sliced = prefixes(batches, depth);
   const union = new Set(sliced.flatMap(b => b.candidates.map(c => c.name.toLowerCase())));
   const merged = mergeResultsWithStats(sliced, DEPTH_PRESETS[depth].maxCandidates).candidates;
   return {union, shown: new Set(merged.map(c => c.name.toLowerCase()))};
