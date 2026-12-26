@@ -85,3 +85,55 @@ a route planner interface, at #13. On 81417 both showed
 [Mastercard's Java signer](https://github.com/mastercard/oauth1-signer-java/blob/3bd32aa3507603ab56e070df7af96652eb2d257e/README.md#L29-L45)
 at #1. Its README specifies the Mastercard API. These checks did not
 alter the scores.
+
+## Limits of the recorded pages
+
+The following diagnostics were added after scoring. They do not change
+the original comparison.
+
+- Compare `union10.Mixed.hits` with **`standard.A.hits`** in the JSON
+  report. The set differences contain nine and three IDs respectively.
+  Applying the same two-sided test to these counts gives 0.14599609375.
+  This comparison gives Mixed credit for all hits before the cap. The
+  original standard comparison keeps the cap on both sides.
+- The union of `union10.A.hits` and `union10.R.hits` contains 38 IDs.
+  This uses six pages, twice the per-arm search budget. The remaining 55
+  questions had no linked target on any recorded page.
+
+## Follow-up with the answer supplied
+
+On 2026-12-26, the follow-up sampled 12 of the 55 misses in
+[query file](queries.json) order with `random.Random(14).sample(ids, 12)`
+on Python 3.15.2. Each original R query was restricted with
+[`repo:owner/name`](https://docs.github.com/en/search-github/searching-for-repositories)
+for the resolved answer. The probe kept `is:public`, anonymous ten-result
+pages, the same pacing and a single attempt per page. These queries use
+the answer key. They are outside the original study.
+
+Six controls ran first. The previously successful R1 on 32601, R2 on
+53714 and R3 on 80997 each returned only the specified target. The paired
+negative added `ariqnonoccurringwordxqv` before the qualifiers.
+Each negative returned an empty page. All six controls completed with
+HTTP 200. A failed control would have stopped the run.
+
+The 36 case requests also returned complete HTTP 200 pages, nine with
+the target and 27 empty. No retries or missing cases. A dash marks an
+empty page. Rows are in draw order.
+
+| Question ID | R1 | R2 | R3 |
+| --- | --- | --- | --- |
+| 35344 | – | – | – |
+| 19783 | – | hit | hit |
+| 28387 | hit | – | – |
+| 46600 | hit | – | – |
+| 3889 | – | – | – |
+| 33999 | hit | – | – |
+| 88783 | – | – | – |
+| 48179 | hit | hit | hit |
+| 47643 | – | – | – |
+| 21194 | – | – | – |
+| 93430 | – | – | – |
+| 31181 | hit | – | – |
+
+Six questions had a scoped hit and six had three empty pages. The table
+allows recounting and reconstructing the queries. A later run may differ.
