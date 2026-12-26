@@ -37,6 +37,21 @@ from the earlier pages or predict the value of a particular rewrite.
 
 ## What would change a developer's decision?
 
+A [two-case follow-up](COMPONENTS.md) tested a different last query.
+It named a component that might supply the missing step. The terminal
+case used `terminal multiplexer` and the directory comparison case
+used `diff highlighter`.
+
+Neither component query added a solution confirmed by the two README
+excerpts allowed per arm. The simpler `terminal panes` moved a relevant
+project from #10 to #2. It was already on the first page of results.
+This distinction matters when the host reads just a few sources. A new
+name, an existing name promoted into view and a capability verified in
+a manual are three separate outcomes. The [manual checks](COMPONENTS.md#after-scoring)
+also show how a README-only test can miss a useful tool. Keep the simpler
+query as a comparator. These selected examples cannot establish how often
+either approach helps.
+
 The [case reading](RESULTS.md#selected-cases) is exploratory. An exact
 repository match can miss a useful alternative or credit a partial solution.
 For instance, both lists showed a route planner interface. Only Mixed added
