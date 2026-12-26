@@ -275,7 +275,7 @@ async function runSearchRepos(
     }),
   );
 
-  let hasSkippedRelaxedLimit = false;
+  let hasSkippedRelaxedRetry = false;
   const skippedBudgetRelaxedRetries: PendingRelaxedRetry[] = [];
   const relaxedRateLimits: RateLimitEvent[] = [];
   if (input.relaxEmpty) {
@@ -323,6 +323,7 @@ async function runSearchRepos(
     }
     const skippedTotal = skippedByTime + skippedByBudget + skippedByCap;
     if (skippedTotal > 0) {
+      hasSkippedRelaxedRetry = true;
       const reasons: string[] = [];
       if (skippedByBudget > 0) reasons.push('request budget exhausted');
       if (skippedByTime > 0) reasons.push('active time budget reached');
@@ -330,9 +331,6 @@ async function runSearchRepos(
       scope.addGap(
         `Skipped ${skippedTotal} eligible zero-hit broader retry(ies) without attempting them (${reasons.join('; ')}); unattempted retries are not evidence of zero results.`,
       );
-    }
-    if (skippedByBudget > 0 || skippedByTime > 0) {
-      hasSkippedRelaxedLimit = true;
     }
     await Promise.all(
       retries.map(async ({ index, query, droppedTerms }) => {
@@ -404,6 +402,7 @@ async function runSearchRepos(
 
   const completedOutcomes = queryOutcomes.filter((o): o is QueryOutcome => Boolean(o));
   const allSearchesCompletedEmpty =
+    !hasSkippedRelaxedRetry &&
     completedOutcomes.length > 0 &&
     completedOutcomes.every((q) => q.status === 'empty' && (!q.relaxed || q.relaxed.status === 'empty'));
   if (merged.length === 0 && allSearchesCompletedEmpty) {
@@ -426,7 +425,7 @@ async function runSearchRepos(
     : undefined;
   const emitHostSuggestions = budget.shouldEmitHint('hostSearchSuggestions');
   const hasFailureOrCap =
-    hasSkippedRelaxedLimit ||
+    skippedBudgetRelaxedRetries.length > 0 ||
     completedOutcomes.some((q) => isFailureOrCapStatus(q.status) || isFailureOrCapStatus(q.relaxed?.status));
   const pendingOriginalQueries = dedupeTerms(
     completedOutcomes
