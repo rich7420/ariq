@@ -1,0 +1,5 @@
+PLAN.md text eol=lf
+queries.json text eol=lf
+answers.json text eol=lf
+pages-*.json text eol=lf
+SEALS.sha256 text eol=lf
