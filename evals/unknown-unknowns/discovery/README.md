@@ -17,7 +17,8 @@ It changes no runtime, skill or search budget.
 [Documentation checks](READING-RESULTS.md) ·
 [Third reads](CONTINUE-RESULTS.md) ·
 [Fourth-query control](TERMS-RESULTS.md) · [Fresh requests](live/RESULTS.md) ·
-[Naming controls](naming/RESULTS.md) · [Input hashes](SEALS.sha256)
+[Naming controls](naming/RESULTS.md) · [Ten new reading tasks](third/RESULTS.md) ·
+[Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
 
@@ -154,12 +155,36 @@ reading the third ordinary result added two historical links. Spending
 another search on R3 and taking its first unread result added two
 **different** links. This is a post hoc comparison on exposed tasks.
 
-A useful next test would hold the queries and reading budget fixed
-on unseen tasks and compare the next merged result with the first
-unread result on a constraint-specific page. Include the cheaper
-option of reading on without another search. Score any qualifying
-project against a predefined operation and a non-negotiable limit,
-then check the behavior separately before recommending it.
+## Another project or a first solution?
+
+On [ten more questions](third/PLAN.md), a writer proposed an ordinary
+fourth query. A second writer was asked to include a constraint that
+could rule out a plausible tool. Both wrote before any searches. Each
+four-query policy had three reading slots. Simply reading the original
+third name saved a search.
+
+**The first two reads already covered all four confirmed tasks.**
+On the same constraint queries, reading from the new page first changed
+the third project seven times. It made no difference to first support
+on any task compared with reading from the merged list. Against the
+cheaper policy the net was −1 to 0, with one missing README on an
+unresolved task. In the [allocation check](third/RESULTS.md#spending-three-extra-searches)
+a reader recognized initial support or its absence on 9/10 tasks, yet
+none of 120 ways to spend three searches could add a first match.
+
+The [post hoc comparison](third/RESULTS.md#other-qualifying-projects)
+shows what this measure misses. Two qualifying projects we read were
+absent from the initial pages. Both ranked first on their own fourth
+page and fourth after merging. The constraint query found a drag-and-drop
+SVG viewer where the earlier example required embedding a library.
+The ordinary query found a client with developer-defined REST routes
+where the earlier example targeted one CRM. Each query style supplied
+one such example. Unread results could offer similar workflows.
+
+A future test could specify the missing step before searching, such
+as opening an existing file without writing integration code. Count
+solutions that remove that step at equal cost. Counting repositories
+alone cannot tell us whether the work changes.
 
 ## What was measured
 
@@ -171,9 +196,9 @@ then check the behavior separately before recommending it.
 - **Visibility.** At three searches, apply ARIQ's standard merge and
   ask whether that name survives in the first 15. A fourth page can
   add a match to the union while pushing another match off the list.
-- **Evidence.** In [eight selected cases](READING.md), two README
-  excerpts per strategy can earn credit for a documented operation
-  with a required constraint. Any qualifying project counts.
+- **Evidence.** In [eight selected cases](READING.md) and
+  [ten more](third/DOCUMENTS.md), one pinned README excerpt must show
+  an operation and a required constraint. Any qualifying project counts.
 - **Decision.** Whether a developer knew an approach, expected it or
   changed their plan remains unmeasured. A search trace alone cannot
   answer these questions.
@@ -197,7 +222,8 @@ and Python 3.13.
 d=evals/unknown-unknowns/discovery
 (cd "$d" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/naming" && shasum -a 256 -c SEALS.sha256)
-for script in replay next receipts confidence depth reading continue terms live/score naming/replay; do
+(cd "$d/third" && shasum -a 256 -c SEALS.sha256)
+for script in replay next receipts confidence depth reading continue terms live/score naming/replay third/replay; do
   node --experimental-transform-types "$d/$script.mjs"
 done
 npm test -- test/evals/discovery
@@ -225,8 +251,10 @@ new query in `before` and the earlier reader's query from the continuation
 file. They share one page when the query strings match. The [live
 runs](live/pages.json) use newly collected pages on separate questions.
 The [naming records](naming/RESULTS.md#capture-and-replay) store response
-statuses and hashed paths. None of these scores re-runs a search or asks
-a model to answer the post.
+statuses and hashed paths. The [ten-task replay](third/outcomes.json)
+uses the [requirements and queries](third/queries.json), public ranking
+tuples, the reader's priorities and one grade per task and project.
+None of these scores re-runs a search or asks a model to answer the post.
 
 ## Optional collection
 
