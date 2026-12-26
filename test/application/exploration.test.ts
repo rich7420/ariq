@@ -141,6 +141,29 @@ describe('host-assisted exploratory search',()=>{
   expect(o.semanticAssessment).toBe('unknown_not_evaluated_by_tool');
   expect((o.disclosures as string[]).some(d=>/never executed/i.test(d))).toBe(true);
  });
+ it('allows inspecting earlier leads without reporting another search or deviating from a pending follow-up',()=>{
+  const x=fixture();
+  x.observe('archive record',[e1,e2,raw('variant gamma',3,'lead')]);x.ask();x.pick();
+  const inspect=()=>x.run({step:'inspect',query:'archive record',sources:[e3]});
+  const upgrade=inspect(),repeat=inspect();
+  expect(upgrade).toMatchObject({upgraded:['e3'],newInformationGained:true});
+  expect(repeat).toMatchObject({duplicates:1,newInformationGained:false});
+  for(const result of [upgrade,repeat]){
+   expect(result).toMatchObject({queryExecuted:false,followedProposedQuery:null,remainingSearches:4});
+   expect(result.deviationWarning).toBeUndefined();
+   expect(result.noNewEvidenceNotice).toBeUndefined();
+  }
+  const end=x.run({step:'finish'});
+  expect(end).toMatchObject({searchesReported:1,pendingFollowupQuery:'portable offline',
+   evidenceSummary:{receiptsUpgraded:1,duplicateReceiptsIgnored:1,noGainSearches:0}});
+  expect(end.queryDeviations).toBeUndefined();
+ });
+ it('does not repeat a search stopping hint when inspecting an earlier lead',()=>{
+  const x=fixture();x.observe('original',[raw('capability alpha',1,'lead')]);
+  x.run({step:'observe',query:'empty one',outcome:'empty'});
+  expect(x.run({step:'observe',query:'empty two',outcome:'empty'}).stoppingHint).toBeDefined();
+  expect(x.run({step:'inspect',query:'original',sources:[e1]}).stoppingHint).toBeUndefined();
+ });
  it('discloses query deviation when follow-up ignores user selection',()=>{
   const x=fixture();x.initial();x.ask();x.pick();
   const obs=x.observe('unrelated keyword',[e3]);
