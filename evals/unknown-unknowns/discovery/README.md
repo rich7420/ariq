@@ -20,6 +20,7 @@ It changes no runtime, skill or search budget.
 [Naming controls](naming/RESULTS.md) · [Ten new reading tasks](third/RESULTS.md) ·
 [Twenty workflows](workflow/RESULTS.md) · [Citation audit](workflow/AUDIT.md) ·
 [One sentence on 24 new questions](note/RESULTS.md) · [Four source checks](note/TRACE.md) ·
+[All 15 candidates on four unresolved questions](census/RESULTS.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
@@ -309,9 +310,34 @@ The [citation checks](note/RESULTS.md#checking-the-citations) show
 how much depends on allowing a batch of caption variants to stand
 for repeated text within one video. Withholding Direct credit only
 for `overlay-text-video-editor` leaves one extra gain. There is
-little support here for adding a mandatory
-reader. A useful diagnostic is to inspect what was still unread
-on questions with an established operation and no documented shortcut.
+little support here for adding a mandatory reader.
+
+## Was the alternative on the list?
+
+**The Java question had three more chances inside the first 15.**
+The [earlier comparison](workflow/STANDARD.md) found a documented
+route at rank 30 and lost it when the reader saw only the first 15.
+That left two explanations open. A longer list might be necessary,
+or a different choice within the short list might suffice.
+
+We [checked all 60 positions](census/RESULTS.md) on four selected
+questions from the twenty workflows. Each had evidence for the
+operation. Neither rank three nor the earlier choice from the
+displayed names showed how to skip the work. On the Java question,
+both new passes and a line check found [examples at 9, 12 and 13](census/RESULTS.md#java-filtering-and-pagination).
+At nine a single request specifies a year filter and a page size.
+All three projects appeared on the original menu. Two came from
+the pagination query and one from the query builder search.
+The later README capture leaves their earlier text unverified.
+
+On the form question all 15 excerpts were available. None showed
+an export of the edited HTML fields and settings. Reordering those
+same excerpts could not supply that evidence under this rubric.
+One unreadable project each left the quiz and PNG questions open.
+These cases distinguish a missed choice from a shortfall in the
+available documentation. They cannot estimate the frequency of
+either failure. The hindsight ceiling uses every candidate's
+grade. The chooser could see only metadata before spending the last read.
 
 ## What was measured
 
@@ -359,6 +385,7 @@ d=evals/unknown-unknowns/discovery
 (cd "$d/third" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/workflow" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/note" && shasum -a 256 -c SEALS.sha256)
+(cd "$d/census" && shasum -a 256 -c SEALS.sha256)
 for script in replay next receipts confidence depth reading continue terms live/score naming/replay third/replay; do
   node --experimental-transform-types "$d/$script.mjs"
 done
@@ -369,6 +396,7 @@ for script in replay allocation metadata standard; do
 done
 node --experimental-transform-types "$d/note/replay.mjs"
 node --experimental-transform-types "$d/note/replay.mjs" --second
+node --experimental-transform-types "$d/census/replay.mjs"
 npm test -- test/evals/discovery
 python3 -B "$d/test_model.py"
 python3 -B "$d/naming/test_naming.py"
@@ -402,6 +430,8 @@ two grades per pair. The [audit recipe](workflow/AUDIT.md#replay)
 recomputes both sensitivity checks in memory.
 The [note replay](note/RESULTS.md#reproduce-the-scores-offline) adds
 paired draws on the same menus and a separate citation check.
+The [four-list replay](census/RESULTS.md#offline-replay) rebuilds
+the earlier choices and checks the remaining displayed projects.
 None of these scores re-runs a search or asks a model to answer the post.
 
 ## Optional collection
