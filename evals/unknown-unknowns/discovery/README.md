@@ -22,6 +22,7 @@ It changes no runtime, skill or search budget.
 [One sentence on 24 new questions](note/RESULTS.md) · [Four source checks](note/TRACE.md) ·
 [All 15 candidates on four unresolved questions](census/RESULTS.md) ·
 [One extra instruction on another 24 questions](combination/RESULTS.md) ·
+[Four matching picks](combination/agreement/RESULTS.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
@@ -372,6 +373,30 @@ different evidence. The comparison skipped any document that could
 not affect the paired difference. It cannot tell us how often both
 readers missed another project on the menu.
 
+## Does agreement predict a complete answer?
+
+**Treat agreement as a reading preference.** On [16 questions](combination/agreement/RESULTS.md)
+all four draws chose the same third project. For the 15 readable
+choices the mean forecast was 69%. Five excerpts qualified in
+one pass and four in the other. Predicting 50% every time gave
+lower squared error in both passes, even after dropping any one
+question. We did not measure how disagreement would compare.
+
+The [folder merge](https://github.com/leonsilicon/dirs-merge/blob/a4f546e9740c0c334d057efbcbc4c9253201a026/readme.md#L1)
+choice averaged 70%. Its entire README was a heading. The Finder
+task had three full pages. Only the third returned Flipic, which
+documented browsing from one opened image. This was the only
+first gain both passes confirmed. Three other qualifying choices
+repeated earlier successes.
+
+On seven unresolved questions each method got two more requests
+per question. Continuing by rank added no solutions. Choosing
+another project found Cimian's central update policy. Looking
+inside a project found how Labelme reads vertices from JSON.
+**Requiring explicit evidence of offline Windows use leaves
+zero supported gains for looking inside.** The example leaves
+that condition open. Neither choice warrants automation here.
+
 ## What was measured
 
 - **Exposure.** For one question and one search budget, count how often
@@ -420,6 +445,7 @@ d=evals/unknown-unknowns/discovery
 (cd "$d/note" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/census" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/combination" && shasum -a 256 -c SEALS.sha256)
+(cd "$d/combination/agreement" && shasum -a 256 -c SEALS.sha256)
 for script in replay next receipts confidence depth reading continue terms live/score naming/replay third/replay; do
   node --experimental-transform-types "$d/$script.mjs"
 done
@@ -432,6 +458,7 @@ node --experimental-transform-types "$d/note/replay.mjs"
 node --experimental-transform-types "$d/note/replay.mjs" --second
 node --experimental-transform-types "$d/census/replay.mjs"
 node --experimental-transform-types "$d/combination/replay.mjs"
+node --experimental-transform-types "$d/combination/agreement/replay.mjs"
 npm test -- test/evals/discovery
 python3 -B "$d/test_model.py"
 python3 -B "$d/naming/test_naming.py"
