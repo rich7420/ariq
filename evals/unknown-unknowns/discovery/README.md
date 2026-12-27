@@ -19,6 +19,7 @@ It changes no runtime, skill or search budget.
 [Fourth-query control](TERMS-RESULTS.md) · [Fresh requests](live/RESULTS.md) ·
 [Naming controls](naming/RESULTS.md) · [Ten new reading tasks](third/RESULTS.md) ·
 [Twenty workflows](workflow/RESULTS.md) · [Citation audit](workflow/AUDIT.md) ·
+[One sentence on 24 new questions](note/RESULTS.md) · [Four source checks](note/TRACE.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
@@ -260,12 +261,57 @@ alone took 251,162 bytes, including the initial excerpts again. All
 twenty proposed third excerpts totaled 78,177 bytes. This provides
 no evidence of net token savings.
 
-The next comparison worth making is whether a reader can record
-the specific missing evidence during the original read and use that
-short record to choose the next document. Test on new tasks against
-metadata alone, charging the initial judgment and all subsequent
-context. Keep the same visible candidates and compare which tasks
-change as well as the total.
+## Can the first reader help choose the third document?
+
+**The extra sentence fell short of the two-question threshold.**
+On [24 new questions](note/RESULTS.md) we fixed the three searches,
+first two reads and visible menu. The Plain chooser saw the task,
+names, descriptions and topics. Note also saw one sentence describing
+what the first reader had found or still needed. Each made two
+separate choices per available slot. Averaged within each question,
+Note gained **1.5** more documented routes than Plain in both grading
+passes. The two methods selected the same projects with the same
+frequencies on 17 of 23 menus. One question had no third project.
+
+On the [18 questions with three nonempty pages](note/RESULTS.md#when-all-three-searches-returned-candidates),
+reading rank three added zero routes. Plain added three and Note
+added 4.5. All of this evidence was already in the displayed list.
+The six questions with an empty page contributed nothing to the
+paired difference. This comparison measures which document to read
+after a search. It cannot estimate the value of a new query.
+
+**Only half a gain came after the basic operation was established.**
+Five questions had that support without a Direct route or a missing
+initial document. Plain gained one and Note gained 1.5. In
+[asset entry](note/DOCUMENTS.md#question-70273), one Note draw found
+an explicit way to enter a tagged asset. Both Plain draws picked a
+project whose entire README is 211 bytes. Its [backend](note/TRACE.md#entering-individual-assets)
+also accepts individual assets without requiring a product reference.
+The other gain, [a graph query](note/DOCUMENTS.md#question-30918),
+was the first evidence of the requested operation. Both Note draws
+picked a browser client that shows property filters on outgoing
+edges. The Plain choice also has [code for matching edges](note/TRACE.md#filtering-a-directed-graph-in-browser-javascript).
+We did not run these projects. Better documentation can change this
+score even when a competing project has a suitable implementation.
+
+**A forecast about a document can spend reads on solved questions.**
+When allocating [seven reads across 23 questions](note/RESULTS.md#seven-reads-across-23-questions),
+the most confident Note choices spent five reads on questions already
+marked as solved in each draw. Prioritizing questions without that
+mark first increased the mean gains from two to 3.5. Plain gained
+two under either rule. This secondary result depends on the same
+two projects as the primary difference. The sentence and label
+added 4,553 bytes per set of choices. Producing those notes and
+marks required 23 judgments over 296,986 input bytes. We have no
+measurement of net token savings or decision changes.
+
+The [citation checks](note/RESULTS.md#checking-the-citations) show
+how much depends on allowing a batch of caption variants to stand
+for repeated text within one video. Withholding Direct credit only
+for `overlay-text-video-editor` leaves one extra gain. There is
+little support here for adding a mandatory
+reader. A useful diagnostic is to inspect what was still unread
+on questions with an established operation and no documented shortcut.
 
 ## What was measured
 
@@ -312,6 +358,7 @@ d=evals/unknown-unknowns/discovery
 (cd "$d/naming" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/third" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/workflow" && shasum -a 256 -c SEALS.sha256)
+(cd "$d/note" && shasum -a 256 -c SEALS.sha256)
 for script in replay next receipts confidence depth reading continue terms live/score naming/replay third/replay; do
   node --experimental-transform-types "$d/$script.mjs"
 done
@@ -320,6 +367,8 @@ for script in replay allocation metadata standard; do
   node --experimental-transform-types "$d/workflow/$script.mjs"
   node --experimental-transform-types "$d/workflow/$script.mjs" --second
 done
+node --experimental-transform-types "$d/note/replay.mjs"
+node --experimental-transform-types "$d/note/replay.mjs" --second
 npm test -- test/evals/discovery
 python3 -B "$d/test_model.py"
 python3 -B "$d/naming/test_naming.py"
@@ -351,6 +400,8 @@ tuples, the reader's priorities and one grade per task and project.
 The [workflow records](workflow/RESULTS.md#offline-records) use
 two grades per pair. The [audit recipe](workflow/AUDIT.md#replay)
 recomputes both sensitivity checks in memory.
+The [note replay](note/RESULTS.md#reproduce-the-scores-offline) adds
+paired draws on the same menus and a separate citation check.
 None of these scores re-runs a search or asks a model to answer the post.
 
 ## Optional collection
