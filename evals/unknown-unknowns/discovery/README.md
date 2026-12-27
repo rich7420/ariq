@@ -21,6 +21,7 @@ It changes no runtime, skill or search budget.
 [Twenty workflows](workflow/RESULTS.md) · [Citation audit](workflow/AUDIT.md) ·
 [One sentence on 24 new questions](note/RESULTS.md) · [Four source checks](note/TRACE.md) ·
 [All 15 candidates on four unresolved questions](census/RESULTS.md) ·
+[One extra instruction on another 24 questions](combination/RESULTS.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
@@ -339,6 +340,38 @@ available documentation. They cannot estimate the frequency of
 either failure. The hindsight ceiling uses every candidate's
 grade. The chooser could see only metadata before spending the last read.
 
+## Does naming the combination help on new questions?
+
+**No extra first solutions on [24 new questions](combination/RESULTS.md).**
+The control already asked for one route that met all the conditions.
+We added a sentence asking the reader to split the route into
+capabilities and look for clues to the entire combination. In the
+[Java pilot](combination/PILOT.md), the old reader chose rank seven
+on all 13 rotations. With the sentence it chose a qualifying project
+on seven rotations. We knew the grades when we devised the prompt.
+This was one selected question with a different base instruction.
+
+On the new questions, 19 of 24 menus gave identical choice counts.
+The other five could have yielded at most three additional first
+solutions. Two already had a solution in the first two reads.
+On the remaining three, each switch involved just one of two draws.
+At that point even three perfect switches could only add 1.5
+solutions, below the two required to continue. In both passes every
+question tied, including the 20 with three nonempty search pages.
+
+The [download question](combination/DOCUMENTS.md#resuming-a-download-on-linux)
+shows why it matters what we count. The new prompt picked a second
+documented way to resume a transfer. The first read had already
+established one. Crediting another qualifying document would reward
+a switch that left the number of solved problems unchanged. Whether
+the alternative would change a developer's choice is still unknown.
+
+This result gives no reason to add the sentence to the default
+workflow. It leaves open how much the reader could improve with
+different evidence. The comparison skipped any document that could
+not affect the paired difference. It cannot tell us how often both
+readers missed another project on the menu.
+
 ## What was measured
 
 - **Exposure.** For one question and one search budget, count how often
@@ -386,6 +419,7 @@ d=evals/unknown-unknowns/discovery
 (cd "$d/workflow" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/note" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/census" && shasum -a 256 -c SEALS.sha256)
+(cd "$d/combination" && shasum -a 256 -c SEALS.sha256)
 for script in replay next receipts confidence depth reading continue terms live/score naming/replay third/replay; do
   node --experimental-transform-types "$d/$script.mjs"
 done
@@ -397,6 +431,7 @@ done
 node --experimental-transform-types "$d/note/replay.mjs"
 node --experimental-transform-types "$d/note/replay.mjs" --second
 node --experimental-transform-types "$d/census/replay.mjs"
+node --experimental-transform-types "$d/combination/replay.mjs"
 npm test -- test/evals/discovery
 python3 -B "$d/test_model.py"
 python3 -B "$d/naming/test_naming.py"
@@ -432,6 +467,8 @@ The [note replay](note/RESULTS.md#reproduce-the-scores-offline) adds
 paired draws on the same menus and a separate citation check.
 The [four-list replay](census/RESULTS.md#offline-replay) rebuilds
 the earlier choices and checks the remaining displayed projects.
+The [combination replay](combination/RESULTS.md#offline-replay)
+checks a paired comparison using only documents that could affect it.
 None of these scores re-runs a search or asks a model to answer the post.
 
 ## Optional collection
