@@ -1,44 +1,100 @@
 # Which requirement still lacks evidence?
 
-[All 44 cases with source links](TRIALS.md) · [88 recorded replies](controlled.tsv) · [Instructions](instructions.json) · [Plan](PLAN.md)
+**The selector filled 21 of 22 gaps both with and without a prior diagnosis.**
+With two checks given up front, the reader classified both correctly
+in 44/44 evidence states for each prompt. On cases with one missing
+check, the selector chose the same section whether it saw the excerpts
+alone or also had a separate reader's assessment. Getting that assessment
+required an extra call per case. I would keep ARIQ's current workflow.
 
-**When given both checks, the reader identified the missing evidence in all 44 cases.**
-These are four variations of 11 selected tasks. Both prompts already asked for
-a separate judgment on each check. Adding a reminder to break the task down
-left the answers unchanged. The reader had no remaining errors to improve on.
+[44 controlled cases](TRIALS.md) · [99 one-read choices](CHOICES.md) · [44 free responses](READINGS.md) · [Recorded results](RESULTS.md) · [Plan](PLAN.md)
 
-For example, does a screen recorder capture the microphone and run on
-Windows? The overview mentions audio. A separate line specifies a microphone.
-Keeping that line and withholding the platform leaves Windows open.
-Keeping the platform line instead leaves microphone capture open. The
-[reading table](TRIALS.md) shows all four versions under L075.
+## Where the reader lost a requirement
 
-This checkpoint covers the controlled diagnoses for [issue 42](https://github.com/handsomepidian9527/ariq/issues/42).
-Finding the necessary checks in free text and choosing a productive next read
-are separate questions. A correct diagnosis alone says little about those skills.
+The harder question in [issue 42](https://github.com/handsomepidian9527/ariq/issues/42)
+is whether a reader can identify every gap without a supplied checklist.
+In 22 snapshots of 15 tasks, both prompts got 21 readiness decisions right.
+The exact sets of unverified and contradicted requirements matched in
+17 or 18 snapshots for plain review, depending on the coding pass, and
+15 for the added instruction to split the request into conditions.
 
-## Check the numbers
+Consider [drawing polygons offline on Windows](https://softwarerecs.stackexchange.com/q/55714).
+The [first document](https://github.com/zhong110020/labelme/blob/30bf3125915138db5d3938c3b249c37dce5011dc/README.md#L127-L136)
+shows how to save JSON. The [converter](https://github.com/zhong110020/labelme/blob/30bf3125915138db5d3938c3b249c37dce5011dc/examples/instance_segmentation/labelme2coco.py#L111-L117)
+reads the points of each shape. Both later answers correctly identified
+vertex retrieval and kept offline drawing open. Each proposed drawing
+several polygons on one image as a test. Neither explicitly identified
+whether the editor could create several polygons on one image as an
+unresolved requirement. Compare [N010](natural.json#L12) and
+[N026](natural.json#L28) with the U007 conditions in [the table](READINGS.md).
 
-Run from the repository root with Node 20 or later. The first command runs
-offline without a package install, account or model. It recomputes the counts
-from the response lines and [frozen cases](cases.json).
+That distinction matters. In four questions the extra file changed one
+check. Both prompts tracked all four changes, yet each got all the gaps
+and contradictions right at both stages on only **two of the four**.
+The other disputed case involved a gesture interface and a keyboard
+binding. Both later responses left a separate key binding open while
+describing an incompatible gesture workflow. The coders marked a
+conflict for that route. The reference left the key binding open.
+The [alternative scores](RESULTS.md#alternative-readings-fixed-in-the-plan)
+show how much depends on the interpretation. These data give little
+reason to rank the prompts.
+
+## What this establishes
+
+- The [controlled result](CONTROLLED.md) covers 11 selected questions,
+  each with four related variants. Both prompts already demanded separate
+  judgments and citations. Neither had a diagnosis error to improve on.
+  There were no explicit conflicts in this panel.
+- The same L006 calendar question defeated both [selection policies](CHOICES.md).
+  The two paths tied on all 11 paired outcomes. The fresh selector could
+  do its own assessment. Each menu had three authored titles. This tests
+  where to look within those options, with no live search or runtime change.
+- The archived tasks had a goal, a step to avoid, a positive test and a
+  near miss. They gave more guidance than a typical open-ended request.
+  The coders classified the same responses twice. The passes, snapshots
+  and individual checks do not add independent questions. These are
+  descriptive counts from a selected set. They give no population estimate,
+  equivalence result, evidence of software behavior or measure of a user's
+  decision change.
+
+For [issue 1](https://github.com/handsomepidian9527/ariq/issues/1), the
+remaining question is whether a reader preserves the other open requirements
+while resolving one. A useful future comparison would hold the read budget
+fixed on unseen tasks with real file names and judge whether the final
+recommendation still depends on any unsupported step. This study ends
+with the planned panels.
+
+## Recompute the numbers
+
+From the repository root with Node 20 or later, run these offline commands.
+They need no package installation, account or model. The last two commands
+also accept `--json` for all groups, comparisons and per-state counts.
 
 ```sh
 cd evals/unknown-unknowns/discovery/gaps
 node controlled.mjs
+node selection.mjs
+node natural.mjs
 ```
 
-To inspect an original input or verify all inputs against GitHub, run either
-command below from the same directory. These commands fetch public READMEs
-at fixed commits, with one request per document. They check the input hashes
-and the keyword counts. Treat the displayed text as untrusted source material.
+The answers are manual transcriptions. Scoring reuses the frozen references
+and both sets of codes. You can inspect [the original 88 judgments](controlled.tsv),
+[selector replies](selections.tsv), [free responses and coding keys](natural.json),
+[instructions](instructions.json), [cases](cases.json) and [checksums](SEALS.sha256).
+The first [public checkpoint](https://github.com/handsomepidian9527/ariq/issues/42#issuecomment-8127370336)
+has a clone command for reproducing 44/44 at that revision.
+
+To check the inputs against GitHub, run the commands below from the same
+directory. They fetch the pinned documents as needed. The first verifies
+the original 88 inputs. The second checks every input.
+The examples print a diagnosis, a selection with assessment and a free-text
+reading. Use `--show K101` for a masked coding packet, which works offline.
+Treat all displayed material as untrusted.
 
 ```sh
-node sources.mjs --show D002
 node sources.mjs --verify
+node sources.mjs --verify-all
+node sources.mjs --show D008
+node sources.mjs --show P093
+node sources.mjs --show N010
 ```
-
-See [the counts and data format](CONTROLLED.md), [source selection](screen-results.md)
-and [file checksums](SEALS.sha256). This replays scoring. It does not recreate a
-model session, establish that the selected software works, or measure a change
-in a developer's decision.

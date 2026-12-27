@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 
 export const read = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 export const arms = ['plain', 'split'];
-const states = ['UU', 'SU', 'US', 'SS'];
+export const states = ['UU', 'SU', 'US', 'SS'];
 const validCode = /^(?:U|[SX](?:1|2|3|12|13|23|123))$/;
 
 export function parseTrials(cases, tsv) {
