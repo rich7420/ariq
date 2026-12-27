@@ -18,6 +18,7 @@ It changes no runtime, skill or search budget.
 [Third reads](CONTINUE-RESULTS.md) ·
 [Fourth-query control](TERMS-RESULTS.md) · [Fresh requests](live/RESULTS.md) ·
 [Naming controls](naming/RESULTS.md) · [Ten new reading tasks](third/RESULTS.md) ·
+[Twenty workflows](workflow/RESULTS.md) · [Citation audit](workflow/AUDIT.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
@@ -181,10 +182,90 @@ The ordinary query found a client with developer-defined REST routes
 where the earlier example targeted one CRM. Each query style supplied
 one such example. Unread results could offer similar workflows.
 
-A future test could specify the missing step before searching, such
-as opening an existing file without writing integration code. Count
-solutions that remove that step at equal cost. Counting repositories
-alone cannot tell us whether the work changes.
+## Which read can remove a step?
+
+On [20 new questions](workflow/PLAN.md), we specified one piece of
+work the asker wanted to avoid before writing any queries. A Direct
+route needed positive evidence for skipping it. The first two reads
+established the broader operation on 11 questions in the first
+assessment and 12 in the second. Only four already had a Direct route.
+
+**An instruction to search for a mechanism that skips the step did
+not beat an ordinary fourth query.** Both writers saw the same
+criteria. With four searches and three ranked reads each, the
+[prompt comparison](workflow/RESULTS.md#paired-comparisons) had no
+certain gains, two losses and two unresolved cases. The net was −3
+to −1 questions across possible outcomes for the missing reads.
+In a [separate check](workflow/AUDIT.md#journal-abstracts) withholding
+credit for one abstract feed the range was −2 to 0. The writers
+worked in separate sessions. These results compare the
+particular queries they produced.
+
+The [cases where the operation was already supported](workflow/RESULTS.md#when-an-operation-was-already-supported)
+show three different reasons to keep looking even under a stricter
+[citation check](workflow/AUDIT.md).
+
+- The third ranked project already described processing a
+  [batch of URLs](workflow/DOCUMENTS.md#question-31208).
+- A [Java example](workflow/DOCUMENTS.md#question-12018) at rank 30
+  showed filters and pagination without editing SQL. It uses
+  [Spring Data JPA](https://github.com/maninasrollahi/spring-pagination-dynamic-filter/blob/035f23025d0f967fdb061e190dafa2c6f17d8da7/README.md#L1-L13).
+  Preserving the asker's existing optimized JDBC queries with multiple
+  joins was outside the test.
+- The ordinary fourth page found a [Windows viewer](workflow/DOCUMENTS.md#question-35474)
+  that uses the PNG alpha channel over the desktop. The viewer was
+  absent from the first three pages. Given all four pages of
+  metadata, the chooser passed it over.
+
+No single policy found all three. These are documented ways to avoid
+a step. The original projects might also work. Their excerpts did
+not demonstrate the shortcut. A [separate source check](workflow/TRACE.md)
+followed one implementation per question at its recorded revision,
+including the rank-four URL converter. The PNG viewer needs a
+restart after enabling the transparent work area.
+
+**Choosing what to read mattered on this sample.** Keeping three
+searches and three reads, choosing from all unread names, descriptions
+and topics gained four certain Direct routes over taking rank three
+in both passes. Both counted the same four-player USB quiz as
+support for two sets of buzzers. Withholding that shared error left
+three certain gains. Withholding three borderline examples as well
+left one, the Java example. This comparison charges an additional
+judgment per task. A [single Standard call](workflow/GROUPING.md)
+showed only 13 of the 20 full-menu choices.
+
+**Seven hidden projects did not mean seven lost solutions.** When
+readers [chose from the displayed list](workflow/STANDARD.md),
+they saw 236 unread entries instead of 426. The original grades
+gave eight Direct routes compared with ten from the full menu.
+Removing the USB error left a difference of one. Under the strict
+check both lists gave seven. The short list lost the Java example
+at rank 30 but gained a Linux code editor at rank ten with explicit
+directory support. The full chooser picked a Markdown editor there.
+New readers made the choices on changed lists, so the two cases
+do not isolate an effect of list length.
+
+**Allocate six reads across all twenty questions.** The
+[first-gain forecast](workflow/RESULTS.md#six-more-reads-across-twenty-questions)
+gained five Direct routes. Ranking just the chance that a route was
+missing gained 2.18 in expectation. Eleven forecasts tied for first.
+A [later control](workflow/METADATA.md) using just the task and the
+proposed project's metadata gained three. The strict audit left
+both the first-gain and metadata rankings with the same three gains.
+Prioritizing tasks with no previous positive mark and then sorting
+by metadata recovered all five original gains, plus one unresolved
+case. It retained all three strict gains. This required **both** sets
+of forecasts, totaling 269,413 input bytes. The original forecasts
+alone took 251,162 bytes, including the initial excerpts again. All
+twenty proposed third excerpts totaled 78,177 bytes. This provides
+no evidence of net token savings.
+
+The next comparison worth making is whether a reader can record
+the specific missing evidence during the original read and use that
+short record to choose the next document. Test on new tasks against
+metadata alone, charging the initial judgment and all subsequent
+context. Keep the same visible candidates and compare which tasks
+change as well as the total.
 
 ## What was measured
 
@@ -199,6 +280,8 @@ alone cannot tell us whether the work changes.
 - **Evidence.** In [eight selected cases](READING.md) and
   [ten more](third/DOCUMENTS.md), one pinned README excerpt must show
   an operation and a required constraint. Any qualifying project counts.
+  In the [twenty workflows](workflow/DOCUMENTS.md), the additional
+  requirement is a documented way to avoid the specified work.
 - **Decision.** Whether a developer knew an approach, expected it or
   changed their plan remains unmeasured. A search trace alone cannot
   answer these questions.
@@ -208,6 +291,11 @@ motivates varying the query and rank cutoff. For allocation, the
 question is how much the next request adds at a fixed cost. This is
 related to [budget-aware retrieval](https://arxiv.org/abs/2607.24010)
 with a different outcome, exposure of a particular repository.
+[SearchHorizonBench](https://arxiv.org/abs/2610.34714) also separates
+answer quality from the value of continuing. Its
+[policy evaluation](https://github.com/EthanNing/SearchHorizonBench/blob/5d340bf26412f545d5fc472bcfc3924bce4702bd/scripts/score_search_policy.py#L62-L74)
+accounts for prediction cost. Here we observe a fixed next document
+and measure input lengths separately.
 The [confidence check](CONFIDENCE.md) asks about two retrieval events.
 It does not test whether a model [knows its own answers](https://www.anthropic.com/research/language-models-mostly-know-what-they-know)
 or whether a developer [found something unexpected](https://will-qianzhao.github.io/pubs/kotkov2018sac.pdf).
@@ -223,8 +311,14 @@ d=evals/unknown-unknowns/discovery
 (cd "$d" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/naming" && shasum -a 256 -c SEALS.sha256)
 (cd "$d/third" && shasum -a 256 -c SEALS.sha256)
+(cd "$d/workflow" && shasum -a 256 -c SEALS.sha256)
 for script in replay next receipts confidence depth reading continue terms live/score naming/replay third/replay; do
   node --experimental-transform-types "$d/$script.mjs"
+done
+node --experimental-transform-types "$d/workflow/grouping.mjs"
+for script in replay allocation metadata standard; do
+  node --experimental-transform-types "$d/workflow/$script.mjs"
+  node --experimental-transform-types "$d/workflow/$script.mjs" --second
 done
 npm test -- test/evals/discovery
 python3 -B "$d/test_model.py"
@@ -254,6 +348,9 @@ The [naming records](naming/RESULTS.md#capture-and-replay) store response
 statuses and hashed paths. The [ten-task replay](third/outcomes.json)
 uses the [requirements and queries](third/queries.json), public ranking
 tuples, the reader's priorities and one grade per task and project.
+The [workflow records](workflow/RESULTS.md#offline-records) use
+two grades per pair. The [audit recipe](workflow/AUDIT.md#replay)
+recomputes both sensitivity checks in memory.
 None of these scores re-runs a search or asks a model to answer the post.
 
 ## Optional collection

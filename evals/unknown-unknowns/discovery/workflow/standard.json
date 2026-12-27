@@ -1,0 +1,33 @@
+{
+  "choices": {
+    "85063": "mihneaboghita/pollutionmap1",
+    "84469": "metel-sky/video_player_fik",
+    "31725": "muatik/mysqldiff",
+    "80971": "la777/philips-display-controller",
+    "85153": "ilaborie/html2pdf",
+    "16321": "jomael/cobianbackup",
+    "31208": "ctokx/url-to-markdown",
+    "43222": "drkbhere/pdf-mithra",
+    "23549": "da050/atelier-toolkit",
+    "28306": "pacsanmanu/buzzquizz",
+    "20120": "restlessbyte/how-custom-firefox-css-",
+    "37339": "total-commander-2026/.github",
+    "20018": "dasbluehole/qt-to-html",
+    "61360": "chasebuilds/pdf-to-excel",
+    "19706": "scroco/xanpdfscrollview",
+    "35474": "girkovarpa/png-overlay",
+    "56703": "kevinxiang601/economic-journal-io-radar",
+    "32019": "pkulchenko/zerobranestudio",
+    "18640": "sandraschi/virtualization-mcp",
+    "12018": "alexfu/sqlitequerybuilder"
+  },
+  "grades": {
+    "32019/pkulchenko/zerobranestudio": ["direct", "direct"],
+    "20018/dasbluehole/qt-to-html": ["unshown", "operation"],
+    "28306/pacsanmanu/buzzquizz": ["operation", "operation"],
+    "20120/restlessbyte/how-custom-firefox-css-": ["unshown", "unshown"],
+    "12018/alexfu/sqlitequerybuilder": ["operation", "operation"],
+    "61360/chasebuilds/pdf-to-excel": ["unshown", "unshown"],
+    "16321/jomael/cobianbackup": ["unavailable", "unavailable"]
+  }
+}
