@@ -1,5 +1,14 @@
 # Which requirement still lacks evidence?
 
+**Would another answer change the decision?** In a [small executable
+test](bindings/README.md), a reader showed that two unknowns could
+already rule out the combination. In a [real request](batch/README.md),
+the code supported an input mode the instructions appeared to exclude.
+The [13-request audit](routing/README.md#when-would-a-read-settle-the-whole-request)
+shows where readers disagreed with the original evidence standard.
+
+## Earlier controlled study
+
 **The selector filled 21 of 22 gaps both with and without a prior diagnosis.**
 With two checks given up front, the reader classified both correctly
 in 44/44 evidence states for each prompt. On cases with one missing

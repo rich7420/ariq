@@ -10,6 +10,9 @@ resolve an additional nominated check beyond the README.
 [Post-hoc checks](SENSITIVITY.md) · [Reproduce offline](REPLAY.md) ·
 [Plan](PLAN.md) · [Final answers](answers.jsonl)
 
+For a later question about [meeting all requirements](#when-would-a-read-settle-the-whole-request),
+I reconstructed the original requests after the two comparisons.
+
 This is a follow-up to [issue 42](https://github.com/handsomepidian9527/ariq/issues/42)
 and [issue 1](https://github.com/handsomepidian9527/ariq/issues/1).
 Given a named condition, a reader could finish the README, open one
@@ -97,6 +100,49 @@ fresh readers different excerpts from that same revision.
 readers can name these missing steps on one example. The complete
 reading was shared. Simply adding the unseen block would provide the
 same evidence. No reader navigated the repository or executed the CLI.
+
+## When would a read settle the whole request?
+
+**The README covered all three cases where the scored material
+could fill every remaining gap.** In a [post-hoc audit](INVENTORY.md)
+I held the original supported conditions fixed. T08 already had an
+explicit player limit below the requirement. Among the other 12
+requests, T05, T07 and T10 had support for every open condition
+in the README. No single assigned code file filled a whole inventory.
+Combining all the previously credited links added no complete inventory.
+This also held when allowing the computer check in T05's code or
+dropping the README claim for self-hosting in T01.
+
+Only one of the nine [later answers](INVENTORY.md#later-responses-on-the-three-complete-inventories)
+on those three requests said READY, ordinary review on T10.
+Both coding passes credited all the newly resolved checks in all nine
+answers. The eight OPEN responses challenged a condition that the
+reference had treated as settled **before** the extra read.
+In seven of those eight both passes already marked that concern
+open in the first answer. The passes differed on the eighth.
+
+For example, the [backup reader](../intake/answers.jsonl#L54)
+accepted that machines could keep separate snapshots but still
+needed to know if the designated server could host the software.
+The [shirt reader](../intake/answers.jsonl#L67) accepted the scale but
+questioned the result on an existing photo. The readers and the
+reference differ on what constitutes sufficient evidence. Choosing
+another file for the named gap alone leaves that disagreement out.
+
+Code still mattered for partial answers.
+[T13](TRIALS.md#t13) gained MySQL and JDBC evidence from one test
+and offset from a different test. Multiple left joins and filters on
+multiple date columns stayed open. The union counts only assigned,
+scored check and file pairs.
+It cannot bound what a fresh reader might infer across files, as
+the separate [T06 example](payload/RESULTS.md) illustrates.
+
+Run `node inventory.mjs | diff - INVENTORY.md` here. This audit
+reassembles the request, preserving the two original panels and all
+their scores. It adds no reader calls or selector comparison. There
+are no observed product answers for the ask option. These are selected
+requests with an authored reference and repeated readings of the
+same evidence. READY is a reader judgment. There is no user outcome.
 
 ## What I would keep in ARIQ
 

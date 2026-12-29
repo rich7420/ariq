@@ -24,7 +24,7 @@ It changes no runtime, skill or search budget.
 [One extra instruction on another 24 questions](combination/RESULTS.md) ·
 [Four matching picks](combination/agreement/RESULTS.md) ·
 [Evidence gaps](gaps/README.md) · [13 requests](gaps/intake/README.md) ·
-[Source choice](gaps/routing/README.md) ·
+[Sources](gaps/routing/README.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
@@ -211,8 +211,8 @@ The [cases where the operation was already supported](workflow/RESULTS.md#when-a
 show three different reasons to keep looking even under a stricter
 [citation check](workflow/AUDIT.md).
 
-- The third ranked project already described processing a
-  [batch of URLs](workflow/DOCUMENTS.md#question-31208).
+- [Rank 3](workflow/DOCUMENTS.md#question-31208) accepts URL lists.
+  A later [test outside budget](gaps/batch/README.md) found V137 does too.
 - A [Java example](workflow/DOCUMENTS.md#question-12018) at rank 30
   showed filters and pagination without editing SQL. It uses
   [Spring Data JPA](https://github.com/maninasrollahi/spring-pagination-dynamic-filter/blob/035f23025d0f967fdb061e190dafa2c6f17d8da7/README.md#L1-L13).
@@ -223,9 +223,8 @@ show three different reasons to keep looking even under a stricter
   absent from the first three pages. Given all four pages of
   metadata, the chooser passed it over.
 
-No single policy found all three. These are documented ways to avoid
-a step. The original projects might also work. Their excerpts did
-not demonstrate the shortcut. A [separate source check](workflow/TRACE.md)
+No policy found all three. The initial excerpts left the shortcut open.
+A [separate source check](workflow/TRACE.md)
 followed one implementation per question at its recorded revision,
 including the rank-four URL converter. The PNG viewer needs a
 restart after enabling the transparent work area.
