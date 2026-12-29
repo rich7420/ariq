@@ -1,0 +1,7 @@
+[
+  {"id":"T06-2","label":"F","path":"newsfetch/api.py","blob":"185965e22a6c021feefff5760a1fe1e08c4d7b18","bytes":10759,"sha256":"bd425f8aba0d4b7552df70326635f84810cda7286caaaed760347d216159f3e5","common":"16-17,26,48-49,82,99-108,135-147","additional":""},
+  {"id":"T06-26","label":"O","path":"newsfetch/models/result.py","blob":"be4f39e31b49d5d8cd8263e1fd448c6e1f3811f5","bytes":1685,"sha256":"9ac2072c71f1fc63d5067856987c8ddbf2deb67c2da4041351b39bc3cccb3fca","common":"8,11-16,19-25","additional":""},
+  {"id":"T06-48","label":"T","path":"tests/test_cli.py","blob":"bf1e1cadc773a815f4bee8693acaae1d8eadf1c8","bytes":2760,"sha256":"fd357d4bbc7bd9efcff6eadd78457255f05ff9123beebb8d1f2eb350c5bd122f","common":"20-28,36-41","additional":""},
+  {"id":"T06-4","label":"C","path":"newsfetch/cli.py","blob":"8f4e509e51083d0cbf833bf42776f448f1f60b2b","bytes":7457,"sha256":"e6a1bb33d719727af34898aacbc4cabddaa243fb9813f793430104171871e584","common":"11-12,80-86","additional":"124-155"},
+  {"id":"T06-24","label":"A","path":"newsfetch/models/article.py","blob":"b8faff5653b2e27015b22da7e69896f69006eef7","bytes":4321,"sha256":"18aa97250547f9bc9090d17da405d31e6933680a9bdec12cda7f498d307299da","common":"6,67-80","additional":"141-148"}
+]

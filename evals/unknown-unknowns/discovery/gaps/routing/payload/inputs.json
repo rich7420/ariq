@@ -1,0 +1,22 @@
+[
+  {
+    "id": "writer",
+    "bytes": 7985,
+    "sha256": "677b59ff5330768331068544d30d50f6119c7923890bd4dcf0f7c24ba5b25bf2"
+  },
+  {
+    "id": "neither",
+    "bytes": 6531,
+    "sha256": "22da1f00728b28f329e10b58e6df86fe3015445f4f278033c29b3a53b7e5aed7"
+  },
+  {
+    "id": "serializer",
+    "bytes": 6891,
+    "sha256": "b24df161f7d838e4c1c6edacac52f3d6c8a15ef1a499a5b4ee77f99bf05f46ea"
+  },
+  {
+    "id": "both",
+    "bytes": 8345,
+    "sha256": "c8540d0fda5f07557cc66dc54e14a01038ea2582e389a4851f25ce1333cd7668"
+  }
+]
