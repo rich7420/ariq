@@ -9,6 +9,10 @@ required an extra call per case. I would keep ARIQ's current workflow.
 
 [44 controlled cases](TRIALS.md) · [99 one-read choices](CHOICES.md) · [44 free responses](READINGS.md) · [Recorded results](RESULTS.md) · [Plan](PLAN.md)
 
+The [follow-up on 13 original requests](intake/README.md) removes the
+rewritten task cards, including the hints about what to check and what
+would count as a near miss. It uses a separate set of questions.
+
 ## Where the reader lost a requirement
 
 The harder question in [issue 42](https://github.com/handsomepidian9527/ariq/issues/42)

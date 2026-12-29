@@ -1,0 +1,8 @@
+{"status":"recorded","requirements":[{"id":"player:rename","state":"reported_support","supports":["e1"]}]}
+{"status":"finished","requirements":[{"id":"player:rename","state":"reported_support","supports":["e1"]}],"researchOutcome":"evidence_recorded","searchesReported":1}
+{"status":"recorded","requirements":[{"id":"player:rename","state":"reported_support","supports":["e1"]},{"id":"player:delete","state":"unresolved"}]}
+{"status":"finished","requirements":[{"id":"player:rename","state":"reported_support","supports":["e1"]},{"id":"player:delete","state":"unresolved"}],"researchOutcome":"completed_with_disclosures","searchesReported":1,"disclosures":["Review the named requirements with missing or contrary evidence. Links are host-reported."]}
+{"status":"recorded","requirements":[{"id":"player:rename","state":"reported_support","supports":["e1"]}]}
+{"status":"rejected","code":"use_inspect_for_requirement_links"}
+{"status":"duplicate","code":"already_reported","requirements":[{"id":"player:rename","state":"reported_support","supports":["e1"]},{"id":"player:delete","state":"unresolved"}]}
+{"status":"finished","requirements":[{"id":"player:rename","state":"reported_support","supports":["e1"]},{"id":"player:delete","state":"unresolved"}],"researchOutcome":"completed_with_disclosures","searchesReported":1,"disclosures":["Review the named requirements with missing or contrary evidence. Links are host-reported."]}

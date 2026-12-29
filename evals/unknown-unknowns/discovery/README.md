@@ -24,6 +24,7 @@ It changes no runtime, skill or search budget.
 [One extra instruction on another 24 questions](combination/RESULTS.md) ·
 [Four matching picks](combination/agreement/RESULTS.md) ·
 [Which requirement lacks evidence?](gaps/README.md) ·
+[13 original requests](gaps/intake/README.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions
