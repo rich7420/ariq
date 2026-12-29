@@ -1,0 +1,197 @@
+[
+ {
+  "id": "T11R",
+  "bytes": 1950,
+  "sha256": "a04aedb5660c511c5a5b5c16cfd912c09bf0eea7317b27acbc4bad3feb84ef56"
+ },
+ {
+  "id": "T02R",
+  "bytes": 762,
+  "sha256": "815abed9ac59f4b8b4fe4454d9b921ff47eb2b5c3ab586f37eac1ea498b8ed15"
+ },
+ {
+  "id": "T03R",
+  "bytes": 1683,
+  "sha256": "ddca779ab80921721f06e2e8262f4f34bb439c2fa24d1630a6a289d5e6c406e2"
+ },
+ {
+  "id": "T06R",
+  "bytes": 955,
+  "sha256": "679b14a0724be698c8c7599d2a3f9787168d541e5ee4cd6efbeac3cbbf2f13a5"
+ },
+ {
+  "id": "T13R",
+  "bytes": 1341,
+  "sha256": "73a687056ac6905a6e212287ffaedada0dbc464b6d6318dc2778992d0e441cd4"
+ },
+ {
+  "id": "T12R",
+  "bytes": 1799,
+  "sha256": "a76430abf272a7ae4b44e2f01cfecbb85c873a2427a9710c8e8fe3e5c86b5710"
+ },
+ {
+  "id": "T05R",
+  "bytes": 947,
+  "sha256": "38909aa65cf9296f25512179b4c52dfd3d1e2b7fdc0c7ca3e3f2e07a39d4e198"
+ },
+ {
+  "id": "T01R",
+  "bytes": 2284,
+  "sha256": "4816519f9b63a3e3cf21f6e6cf6be8b62ff93ed441d9fbd23456a55d5d830a6a"
+ },
+ {
+  "id": "T10R",
+  "bytes": 1759,
+  "sha256": "bef67daea0d8a0d7cf771365019cfefad52c77a7e32bf9a3b20d2781420bf978"
+ },
+ {
+  "id": "T08R",
+  "bytes": 1698,
+  "sha256": "b5b53dab3deaefb61c1c2b186cf89e3166e0f896c6b8ff5500251fcacaa0cf45"
+ },
+ {
+  "id": "T04R",
+  "bytes": 960,
+  "sha256": "e2a7823dc0d3b3031da9b41a989fef957703d4c5b8088253433396f7a4c5570d"
+ },
+ {
+  "id": "T07R",
+  "bytes": 910,
+  "sha256": "4e818c2c66bdd8250bdc49d50240ed1084b98d4912c1a3beb666503d99339b58"
+ },
+ {
+  "id": "T09R",
+  "bytes": 762,
+  "sha256": "ea826466c326abfb9345e9b6064243fa0fb3c099abcd30fa7ff73286ee26d2b8"
+ },
+ {
+  "id": "T04S",
+  "bytes": 2388,
+  "sha256": "2b73c3a3b7f8ad50fdb38d54b4f23ddcc9febbcfb22eb1947e71b88e10f2a1a7"
+ },
+ {
+  "id": "T06S",
+  "bytes": 2567,
+  "sha256": "4423486aaae3ca92058811a06b1688c4a66f196db083fd4dc1b8efbbcc8728cc"
+ },
+ {
+  "id": "T05D",
+  "bytes": 3158,
+  "sha256": "9480e9964e3534750bd36ac7ad4a3c2e9d9cc0668cc9cbbc3cde4fee74957e54"
+ },
+ {
+  "id": "T03S",
+  "bytes": 3056,
+  "sha256": "04e941ed481382c99ed9353a27c5fa7e09b79d15e25dfb7d728a38d3270d51c1"
+ },
+ {
+  "id": "T03D",
+  "bytes": 2921,
+  "sha256": "376b01658f249e01cf25cd464e6671fcec1ab66ecd18b98efa5939c42fd9dbf3"
+ },
+ {
+  "id": "T12S",
+  "bytes": 3756,
+  "sha256": "8acd6455be80a53fab6679fc1c154ac59505727a9071910d17e235850dc60b9f"
+ },
+ {
+  "id": "T07D",
+  "bytes": 2370,
+  "sha256": "d27f6cdb042ddb5f0b36476084145600988b5a90bc5064c11d94e6f15f50d8fa"
+ },
+ {
+  "id": "T02S",
+  "bytes": 2223,
+  "sha256": "21abfda034cd80b7ecf9264253234a14f5229f52bfd6be0a929bcf326ee35a85"
+ },
+ {
+  "id": "T10D",
+  "bytes": 3734,
+  "sha256": "78bceb82d29a477943a4dabe86d0895060ca53549a059d9e7f2ae82cd49aab16"
+ },
+ {
+  "id": "T10S",
+  "bytes": 3869,
+  "sha256": "24d4c8e9d965afb13056d83700cf56c6ce247a7decb6b7e381818b2aeb4a0c73"
+ },
+ {
+  "id": "T13S",
+  "bytes": 2865,
+  "sha256": "8ab5f7828c3a7760c8a1d027dc5525c8b0a0302a5b15c2d4c53661b8b0e7ae89"
+ },
+ {
+  "id": "T02D",
+  "bytes": 2088,
+  "sha256": "02ba93da082a37a586b5d26f88367acf9edd0724d62a738faa27854bfebf0c83"
+ },
+ {
+  "id": "T11D",
+  "bytes": 4266,
+  "sha256": "991e18b61558c3647d8f7da241925f490fee100e2350e2a7724cb6821355e8a7"
+ },
+ {
+  "id": "T11S",
+  "bytes": 4401,
+  "sha256": "8e1cad8ec6d8adcf2da249f3f75b453c375a608099b3cce501654ae2faf0f81c"
+ },
+ {
+  "id": "T01D",
+  "bytes": 3694,
+  "sha256": "32a53b33bb9480407adc0111d6416cd7ef96bc2bb2d510c66523f1150e07830f"
+ },
+ {
+  "id": "T06D",
+  "bytes": 2432,
+  "sha256": "d5b7a5130e0f759a853b52d6cb8973ac0b78996c36422dedfa3fb26a6749996d"
+ },
+ {
+  "id": "T08D",
+  "bytes": 3226,
+  "sha256": "48e18ecfba93d32ca9341a496fd82f764895dccf4ab376b3c9f2b678f0b3213f"
+ },
+ {
+  "id": "T12D",
+  "bytes": 3621,
+  "sha256": "773a9c236213e067ce9d4757d2ef706d962ab797a5e2e71aa593e2aff9bfc5e7"
+ },
+ {
+  "id": "T07S",
+  "bytes": 2505,
+  "sha256": "d4dd01e1e9acf0af6d61ed28a32e6b132e4f7355feccdf3def3aaa871fa5a3dc"
+ },
+ {
+  "id": "T13D",
+  "bytes": 2730,
+  "sha256": "30c41bc5a0e91c4ff89efb344033c848d8114c7b8e7ae87ad0408368e0b40fe2"
+ },
+ {
+  "id": "T08S",
+  "bytes": 3361,
+  "sha256": "50601d2dab87132e120d392a466e8724ff2c3b10d5174074599474ce20a11cbb"
+ },
+ {
+  "id": "T09S",
+  "bytes": 2092,
+  "sha256": "19fc96e3628df20a205427d204b1690e60fa35528bf798912d4a9e789b899cea"
+ },
+ {
+  "id": "T09D",
+  "bytes": 1957,
+  "sha256": "76c1ffb2be4cb4b4599d90147e7d419a258773c69f259ef9c1636443df6ebf2d"
+ },
+ {
+  "id": "T05S",
+  "bytes": 3293,
+  "sha256": "a6b6456042a92b07e2788ef2ee8a741d59b5c730cddad6e280b628d6f2629f2a"
+ },
+ {
+  "id": "T04D",
+  "bytes": 2253,
+  "sha256": "3ab7b81dd49a5dd57481968a5f976697ef4dfa98a59260e00b61c908dceb7c00"
+ },
+ {
+  "id": "T01S",
+  "bytes": 3829,
+  "sha256": "f1749846a0af991fc2a1873b0d2b0acdfc9e4efaa22b18e631f25c2e2c3aad91"
+ }
+]

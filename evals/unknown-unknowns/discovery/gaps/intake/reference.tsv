@@ -1,0 +1,82 @@
+task	key	kind	first	extra	requirement
+T01	host	E	U	S3,7,29-32	Self-host the web application
+T01	map	E	S3	=	Put points on a map from coordinates
+T01	values	E	S3,18	=	Associate measurement values with each point
+T01	popup	E	S3,18	=	Open a point's measurements in a map popup
+T01	expedition	E	U	=	Group or filter points by expedition beyond coloring them
+T01	kind	E	U	=	Group or filter points by measurement type beyond coloring them
+T01	addPoints	E	U	=	Enter new points in a tabular interface
+T01	editPoints	E	U	=	Change existing points in that interface
+T01	addValues	E	U	=	Enter new measurements in that interface
+T01	editValues	E	U	=	Edit existing measurements in that interface
+T01	wiki	E	U	=	Edit a wiki-like page per expedition
+T01	files	E	U	=	Attach files to expedition pages
+T01	sparse	B	U	=	Handle incomplete measurement sets across samples
+T01	scale	E	U	=	Handle hundreds of points with tens of measurement types per expedition
+T02	player	E	S3,7,9	=	Play local videos
+T02	rename	E	S7,11	=	Rename the video on disk from the player without finding it in a folder
+T02	delete	E	U	=	Delete the video file from the viewing workflow without locating it manually
+T03	gui	E	U	=	Manage database changes through a GUI
+T03	conflict	E	U	=	Detect branch merge conflicts by comparing baselines or history
+T03	independent	E	S28-31,54-59	=	Work independently of the software using the database
+T03	mysql	E	S54-56	=	Support MySQL
+T04	brand	E	S3	=	Control a Philips monitor using software
+T04	brightness	E	S3	=	Adjust brightness by software
+T04	contrast	E	S3	=	Adjust contrast by software
+T04	gamma	E	S3	=	Adjust gamma by software
+T04	fit	B	U	=	Match the requester's actual Philips monitor and setup
+T05	windows	E	S3,13	=	Run on Windows
+T05	projects	E	S3,99,115	=	Back up project folders
+T05	daily	E	S3,13,100	=	Run automatically each day
+T05	destination	E	S3,98	=	Send backups to a designated storage system
+T05	computers	E	U	S3,98,162-163	Collect backups from each computer at that destination
+T05	history	B	U	S10,101,162-163	Keep prior days' backups distinguishable
+T06	batch	E	S37,228-229	=	Process multiple supplied URLs together
+T06	text	E	S247-250,344-345	=	Extract page body text
+T06	file	E	S37,228-229	=	Write batch results to a file
+T06	payload	E	U	=	Include the extracted body text in the file for the batch
+T07	template	E	S42-46,57	=	Use existing shirt images as reusable templates
+T07	batch	E	S14-15,62-69	=	Automatically generate the collection of product images
+T07	design	B	S42-46,57,62-69	=	Apply each design to the intended shirt area
+T07	scale	E	U	S8,14	Handle hundreds of product images
+T08	win7	E	U	=	Run on Windows 7 x64
+T08	win10	E	U	=	Run on Windows 10
+T08	devices	E	U	=	Recognize two PlayStation Buzz USB sets together
+T08	players	E	X3-4,12-13	=	Support eight participants concurrently
+T08	arm	E	U	=	Let the moderator arm a question
+T08	first	E	S12-13,26-27,85	=	Identify the first player to buzz
+T08	sound	E	U	=	Sound an alert on the first buzz
+T08	hold	E	U	=	Stop accepting buzzes after the first one
+T08	light	E	U	=	Light the winning physical buzzer red
+T08	manual	E	U	=	Permit the moderator's own questions without advance entry
+T08	rearm	B	U	=	Reset for subsequent manual questions
+T09	pdf	E	S11,36	=	Read PDF orders directly
+T09	purchase	E	U	S3,32	Handle purchase orders
+T09	sales	E	U	=	Handle sales orders
+T09	extract	E	S11,36	=	Extract structured order information
+T09	excel	E	S11,26-29	=	Write extracted order values into Excel without manual re-entry
+T10	png	E	S4	=	View PNGs in an existing application
+T10	windows	E	S69	=	Run on Windows
+T10	overlay	E	S69	=	Show underlying windows through the image according to pixel alpha
+T10	win10	B	U	S16,69	Work on the user's specific Windows 10 version family
+T11	journals	E	S15-18,26,30	=	Browse a collection of recent economics journal abstracts
+T11	mobile	E	U	=	Read those abstracts on mobile
+T11	select	E	U	=	Save individually selected papers while browsing
+T11	desktop	E	U	=	Revisit those selections on desktop
+T12	free	E	U	S52	Be free and open source
+T12	highlight	E	U	=	Highlight JavaScript, HTML, CSS, SCSS and PHP
+T12	complete	E	U	=	Provide completion for those same five languages
+T12	terminal	E	U	=	Offer a terminal directly or by plugin
+T12	remote	E	U	=	Edit remote files over SFTP or FTP
+T12	localDir	E	S20-21,30-31	=	Open a local directory as a workspace
+T12	remoteDir	E	U	=	Open a remote directory as a workspace
+T12	light	E	U	S50	Be lightweight if an IDE
+T12	linux	B	S53	=	Run on Linux
+T13	java	E	S17-20	=	Compose SQL in Java
+T13	mysql	E	U	=	Target MySQL
+T13	jdbc	E	U	S13,75	Integrate with JDBC
+T13	joins	E	U	=	Express complex queries with multiple left joins
+T13	compose	E	S17-20,26-30	=	Add query conditions programmatically without hand-editing literal SQL
+T13	dates	E	U	=	Apply filters on multiple date columns
+T13	limit	E	S41	=	Specify a row limit
+T13	offset	E	U	=	Specify an offset
