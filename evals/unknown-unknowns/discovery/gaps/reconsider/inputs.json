@@ -1,0 +1,32 @@
+[
+  {
+    "id": "V083-R",
+    "bytes": 2578,
+    "sha256": "998f7618f653bb9755484da57bdfbc840205814bdc58326fc8a56e77fad4605d"
+  },
+  {
+    "id": "V083-D",
+    "bytes": 2481,
+    "sha256": "103c86692a4a78942fe5096eaf44ccb6224a468fcf866bee637987e2f0f8e591"
+  },
+  {
+    "id": "V086-D",
+    "bytes": 7377,
+    "sha256": "397706d6f46a67c13ddbec182c18459598067b432a7053b93dee79137854b75b"
+  },
+  {
+    "id": "V081-R",
+    "bytes": 99002,
+    "sha256": "faf5b9ac91487b72a5ff5fea25de3f33bd282801b8d32151316e54be5cf636bd"
+  },
+  {
+    "id": "V086-R",
+    "bytes": 7474,
+    "sha256": "c4dc0dc480561e3a9c0a1021dfffd66c867d9fe8867b26f386f184cf2b8cbb4c"
+  },
+  {
+    "id": "V081-D",
+    "bytes": 98905,
+    "sha256": "8f27b0d3ce099a5044cda00dc0279e9266f21cbb9a27e3ca0a03eb8b93e178eb"
+  }
+]

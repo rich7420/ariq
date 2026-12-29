@@ -1,0 +1,26 @@
+id	check	start	readme	decision evidence
+V081	linux	S	25-28,45-46	Linux release for the editor
+V081	license	S	65	Declared open-source licensing
+V081	light	S	17-18	Explicit lightweight or lower memory claim
+V081	price	U	-	Free to use the editor
+V081	highlight	U	-	Highlight JavaScript, HTML, CSS, SCSS and PHP
+V081	complete	U	-	Complete code in all five languages
+V081	terminal	U	-	Usable terminal in the editor or an identified plugin
+V081	remoteEdit	U	-	Edit over FTP or SFTP
+V081	localDir	U	-	Open a local directory as an editable workspace
+V081	remoteDir	U	-	Open a remote directory as an editable workspace
+V083	pdf	S	5,9	Render a PDF on a phone platform
+V083	crop	S	5	Automatic whitespace cropping
+V083	width	U	-	Fit enlarged cropped content to the screen width
+V083	zoomLock	U	-	Fix the zoom level while reading
+V083	xLock	U	-	Prevent horizontal scrolling while reading
+V083	vertical	U	-	Move up or down through the pages or jump to a page
+V083	viewer	U	-	A usable reader for the user's own PDFs
+V086	pdf	S	5-8,46	PDF output from an HTML-based template
+V086	cli	S	14-16	A command-line entry point exists
+V086	portable	X	62-69	Documented setup avoids mandatory software installation
+V086	localInput	U	-	Pass a saved HTML file as the source path to a command
+V086	destination	U	-	Choose the PDF output file path on that command
+V086	unattended	U	-	Perform the requested conversion without interaction or a visible window
+V086	windows	U	-	Runnable from the requester's Windows script environment
+V086	commercial	U	-	Explicit text on no-cost commercial use of the requested tool
