@@ -1,0 +1,122 @@
+[
+  {
+    "id": "V013",
+    "repo": "drkbhere/pdf-mithra",
+    "rev": "38b06d004e543a9fdc1487e0c9a795c745d1ad3b",
+    "treeBytes": 4297,
+    "treeSHA256": "b6069454dcea2da3b73558121f5ff9b87fd5aa56009bc7eaaf4a6ecae039ed61",
+    "entries": 18,
+    "files": [
+      {
+        "index": 1,
+        "path": "src/app.py",
+        "bytes": 56791,
+        "blob": "5e58a984e2019931206f871d0f621b3a189dd846",
+        "why": "Identify the annotation export action and the input list handed to the exporter.",
+        "start": "2026-12-29T19:44:17.695390+00:00",
+        "end": "2026-12-29T19:44:18.781262+00:00",
+        "sha256": "b435b2af36a13dbf617a0d08a46ede59d5fad394cab797d107a99f16f5a9516c"
+      },
+      {
+        "index": 2,
+        "path": "src/extract.py",
+        "bytes": 31828,
+        "blob": "719019157bf3d64607943128e4b7aec04385ab8a",
+        "why": "Check the called report formatters and whether the second Python module offers a filtered PDF writer.",
+        "start": "2026-12-29T19:44:40.470526+00:00",
+        "end": "2026-12-29T19:44:41.445693+00:00",
+        "sha256": "d5dfcb79c67bf35a239985b7a1d8fab79a82ebe52034a31f187ade98f5941082"
+      },
+      {
+        "index": 3,
+        "path": "Pdf-Mithra.bat",
+        "bytes": 1489,
+        "blob": "54c4719f6c691d8caaff2849f8b9eb0f7b3e1d49",
+        "why": "Check whether the Windows launcher supplies a distinct export command or only starts the reviewed interface.",
+        "start": "2026-12-29T19:45:01.253927+00:00",
+        "end": "2026-12-29T19:45:02.218842+00:00",
+        "sha256": "ef2f48102ff2af8ec744101aed34f9045f8baa98ac97f6713c0d7cf1f313c4b8"
+      }
+    ]
+  },
+  {
+    "id": "V025",
+    "repo": "netetireallyhuman/html2pdf",
+    "rev": "02fb30c1be17fbf7d03043f771a6b77688e9d805",
+    "treeBytes": 5513,
+    "treeSHA256": "aa623b0ca39064c8d6e6879b67ddb45982459b734e2aa10f2164c967c4a00257",
+    "entries": 23,
+    "files": [
+      {
+        "index": 1,
+        "path": "H2P/Program.cs",
+        "bytes": 14456,
+        "blob": "56a5823f428714b9ca58088fa8d81811c5ced974",
+        "why": "Start at the command accepting the two local paths and locate the browser configuration.",
+        "start": "2026-12-29T19:44:18.985864+00:00",
+        "end": "2026-12-29T19:44:20.014423+00:00",
+        "sha256": "c2c802a351eeeb8838b1170a4cd580b4043a7591e4509602370e716ca47c24bd"
+      },
+      {
+        "index": 2,
+        "path": "Html2Pdf/Generator.cs",
+        "bytes": 11533,
+        "blob": "7a029605d388188dd71c561e58ffd1764bfef8c5",
+        "why": "Follow Generator.Convert from the file-input branch to the browser startup and PDF write.",
+        "start": "2026-12-29T19:44:41.653453+00:00",
+        "end": "2026-12-29T19:44:42.541625+00:00",
+        "sha256": "753879f4258afaa10b20247b70cd2370466b65d405eb2e99dc5ecff9afbcce90"
+      },
+      {
+        "index": 3,
+        "path": "Html2Pdf/Html2Pdf.csproj",
+        "bytes": 1707,
+        "blob": "4febdffc7b88ca7132832884642d08c335613f38",
+        "why": "Identify the implementation providing ChromeScraper and any packaged browser or runtime requirement.",
+        "start": "2026-12-29T19:45:02.415213+00:00",
+        "end": "2026-12-29T19:45:03.338403+00:00",
+        "sha256": "403002ec860a64fd31a962e1ac918bf2d431fadcc5287129e2217ee43d442235"
+      }
+    ]
+  },
+  {
+    "id": "V110",
+    "repo": "timvink/mkdocs-print-site-plugin",
+    "rev": "631fb9f40160fa7258018dce40182dab37897aa8",
+    "treeBytes": 64083,
+    "treeSHA256": "ac9c4458b1a3ffe9a42b10e860038c2be4ea2d75bc72ba98b67717ea31623653",
+    "entries": 241,
+    "files": [
+      {
+        "index": 1,
+        "path": "src/mkdocs_print_site_plugin/plugin.py",
+        "bytes": 16657,
+        "blob": "e67df72bb1c5d1b04accb4750ce3180678228852",
+        "why": "Trace what the build hook writes and whether it invokes PDF generation directly.",
+        "start": "2026-12-29T19:44:20.228492+00:00",
+        "end": "2026-12-29T19:44:21.148818+00:00",
+        "sha256": "ddd6125e6a1824969fbbfc773dc5b7f23b5b236a44d8c043351abb1ec19fb133"
+      },
+      {
+        "index": 2,
+        "path": "docs/how-to/export-PDF.md",
+        "bytes": 4982,
+        "blob": "0d69241a37ae679f9f2904984134d94c328743d4",
+        "why": "Check the project-specific export instructions for an automatic route beyond the HTML build hook.",
+        "start": "2026-12-29T19:44:42.749370+00:00",
+        "end": "2026-12-29T19:44:43.726460+00:00",
+        "sha256": "e10921e1528079c0bd4f110d48f9c59f7e2d922f6cd3d65e2685d0060918e1bd"
+      },
+      {
+        "index": 3,
+        "path": "docs/how-to/export-HTML.md",
+        "bytes": 1210,
+        "blob": "9ddbce9ed21dbd52ad612cee7191eb2c1a5f6b0a",
+        "why": "Check whether local saved HTML can be the input to the unattended PDF example, or only a separate output.",
+        "start": "2026-12-29T19:45:03.538337+00:00",
+        "end": "2026-12-29T19:45:04.485618+00:00",
+        "sha256": "560a733312ed5a17405a6596b0b919a7633f46b2cc78e34d1941a50d903ed799"
+      }
+    ]
+  }
+]

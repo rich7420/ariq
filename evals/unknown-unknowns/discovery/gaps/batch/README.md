@@ -47,3 +47,19 @@ pages or check long-term retention. The files are intermediate,
 one per successful preparation. A combined export, if required, is
 still unverified. One discrepancy cannot tell us how often checking
 a form after a negative README is worth the read.
+
+## The other three obstacles
+
+After finding V137, I checked [the other three candidates](../../workflow/RECHECK.md)
+that both earlier readers marked blocked. I gave each a directory
+listing and up to three file reads. Two candidates share a question.
+The PDF annotation tool's save action still excludes PDF.
+The Chrome dependency in a different converter left installation
+requirements unresolved. The MkDocs guide showed a way around the
+print dialog, but its example used a served page. None established
+a complete alternative under the original task cards.
+
+The distinction matters when choosing a follow-up. A contradiction
+can justify reopening one requirement while leaving the remaining
+checks alone. This small retrospective set cannot tell us whether
+an automatic extra read is worthwhile.
