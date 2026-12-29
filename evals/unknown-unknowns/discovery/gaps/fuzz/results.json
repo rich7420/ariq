@@ -1,0 +1,55 @@
+{
+  "node": "v24.24.0",
+  "bundle": "b3894eb4886a6c858c1975416e167174e1be0db916dc49a6d22958242050fd2c",
+  "runs": [
+    {
+      "seed": 13,
+      "histories": 256,
+      "sha256": "588e2c47014233a592bbe219b43193821a9380224c43c458254601c24ad0b06d"
+    },
+    {
+      "seed": 14,
+      "histories": 256,
+      "sha256": "c50b1b73355592c618e18533909fda73233084f083cb136aea076c478b008c57"
+    },
+    {
+      "seed": 15,
+      "histories": 256,
+      "sha256": "d9c566892531b88a52ee3431392e674bbd5ae013ec1c41824a8d404ea46a10ae"
+    }
+  ],
+  "distinct": 768,
+  "counts": {
+    "sessions": 2304,
+    "calls": 20844,
+    "step_plan": 1152,
+    "step_observe": 7296,
+    "step_question": 1815,
+    "step_answer": 1815,
+    "step_inspect": 6462,
+    "step_finish": 2304,
+    "final_conflicting": 1314,
+    "final_reported_support": 397,
+    "final_unresolved": 968,
+    "final_reported_block": 393,
+    "quick": 248,
+    "direct": 263,
+    "unavailable": 225,
+    "invalid_requirement_link": 284,
+    "rejected_observe": 384,
+    "compact_picks": 258,
+    "control_triples": 3,
+    "histories": 768,
+    "standard": 266,
+    "empty": 260,
+    "later": 248,
+    "results": 283,
+    "contradictory_receipt": 254,
+    "compact": 258,
+    "deep": 254,
+    "same_batch": 257,
+    "matching_inspection_required": 230,
+    "rejected_inspect": 384,
+    "full_picks": 252
+  }
+}

@@ -14,6 +14,8 @@ rewritten task cards, including the hints about what to check and what
 would count as a near miss. It uses a separate set of questions.
 The [source comparison](routing/README.md) then gives the reader
 one named gap and a choice of documentation, code, a question or stopping.
+The [notebook replay](fuzz/README.md) checks whether the tool preserves
+the links once a host has reported them.
 
 ## Where the reader lost a requirement
 
