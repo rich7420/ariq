@@ -36,6 +36,10 @@ For [issue 42](https://github.com/handsomepidian9527/ariq/issues/42)
 the remaining question changed from accepting a batch to getting
 the intended body from **each** page. Counting files cannot answer it.
 
+In a [paired follow-up](decision/README.md), one file contained just
+the title. That settled whether both bodies were present. Listing
+every missing body still required checking the second file.
+
 ## Limits
 
 The old scores describe the excerpts actually supplied. They remain

@@ -1,0 +1,9 @@
+id	answer	action	optional	contradiction	first
+1-both	no	stop	1	0	correct
+1-list	open	B	0	0	correct
+2-both	open	B	0	0	correct
+2-list	open	B	0	0	correct
+3-both	yes	stop	0	0	-
+3-list	none	stop	0	0	-
+4-both	no	stop	0	0	-
+4-list	B	stop	0	0	-
