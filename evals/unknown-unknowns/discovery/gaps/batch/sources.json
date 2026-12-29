@@ -1,0 +1,20 @@
+{
+  "LICENSE": "827e6bf6d5189304b3153d032fced26281a0f13fe8f0d1eddbe204816d00f129",
+  "README.md": "8187014151d4887cee72f84506b653c59d59f017aee832270d4f320f1aa09b38",
+  "VERSION": "79e3f22ca37c7fdf4c29ae3648d6b008c3cb6547260a453409275470919dc674",
+  "config/__init__.py": "8865bd709d7599eb4f349ca08f6f4b37938da54a46a58aeafc28f6a689d4f92f",
+  "models/__init__.py": "d91e3887d5242461fcf8182b0cae55241349f44354596fd5ef752a5226fa5cb3",
+  "models/lead.py": "4e227cca6d4d6109ca64dc5a7bcae67e1b40568de26724fbe26edaaa6ea695df",
+  "requirements.txt": "656982be264823ecd0929561f95f84208f517745e7f04b8cb1ce19606e6e0693",
+  "server.py": "7c3bda6a8ff65e978767ee82011f5809f61f10e69593d878c7fa8136c7bcc54f",
+  "services/__init__.py": "5ee368b8b403ddb926e38792d6c660d7a6ec88ea5bd628ded82a91e52931d2f1",
+  "services/auth.py": "2d1b33533c14210b83a045416c9c69f596d112ce1fcf05bf699b28b5132c8602",
+  "services/backups.py": "83b320ed7bbfe0e3e01cfffcadad54070c12d672895eadb61fe00d6ad097541c",
+  "services/ollama.py": "8d35b0d26c3c84a7300d25cb305a71351b8181298e6d7332ecb661f11896ae17",
+  "services/pipeline.py": "2196100ad4b1462575d0afc12b19344518554a2cfa0a45f62577154ff03d241e",
+  "services/storage.py": "925a944fff6f85070c3197d45ddd8f9bcc0d2c703c8ae19bdefeae0585cdb5dc",
+  "services/web_capture.py": "dd0aa54da3bacc29544ff6d39e214ade935a1432a2c396fa157e4d96fe278a6e",
+  "static/index.html": "73212db8333c2eb88b6716e8e6e6350972978946fdeed99168b3517d7e9bec43",
+  "tests/conftest.py": "bc7526b25b0d3881e7379136c5939ce39003ffe929cf5140a94320e231b8524f",
+  "tests/test_server_url_fetch.py": "bb66003426d14ecc190df2c3f37e54e38ee78d2102f1dbe983a61f9c9315fa72"
+}
