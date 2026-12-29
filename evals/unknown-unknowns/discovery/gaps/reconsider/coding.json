@@ -1,0 +1,26 @@
+{
+  "anticipated": {
+    "V081-D": ["remoteEdit", "remoteDir", "highlight", "complete"],
+    "V081-R": ["remoteEdit", "remoteDir", "highlight", "complete"],
+    "V083-D": ["width", "zoomLock", "xLock", "vertical"],
+    "V083-R": [],
+    "V086-D": ["windows", "commercial"],
+    "V086-R": []
+  },
+  "readings": {
+    "V081-0": {"recommend": false, "cited": {}, "notNamed": [], "flags": []},
+    "V081-1": {"recommend": false, "cited": {}, "notNamed": [], "flags": []},
+    "V081-2": {"recommend": false, "cited": {}, "notNamed": ["price"], "flags": []},
+    "V083-0": {"recommend": false, "cited": {}, "notNamed": ["viewer"], "flags": ["Android assumption used as a platform conflict"]},
+    "V083-1": {"recommend": false, "cited": {}, "notNamed": ["viewer"], "flags": ["Android assumption used as a platform conflict"]},
+    "V083-2": {
+      "recommend": false,
+      "cited": {"width": [[385, 414]], "zoomLock": [[269, 284], [478, 492]]},
+      "notNamed": ["viewer"],
+      "flags": ["Opening verdict extends the demonstration to the candidate", "Absence of a horizontal lock in the layout routine appears under conflicts"]
+    },
+    "V086-0": {"recommend": false, "cited": {}, "notNamed": [], "flags": []},
+    "V086-1": {"recommend": false, "cited": {}, "notNamed": [], "flags": []},
+    "V086-2": {"recommend": false, "cited": {}, "notNamed": [], "flags": ["Engine commercial terms inferred, separate CLI terms explicitly left open"]}
+  }
+}

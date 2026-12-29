@@ -1,0 +1,86 @@
+[
+  {
+    "id": "V081-0",
+    "arms": [
+      "README"
+    ],
+    "files": []
+  },
+  {
+    "id": "V081-1",
+    "arms": [
+      "Words"
+    ],
+    "files": [
+      "crates/editor/src/code_completion_tests.rs",
+      "crates/language/src/available_languages.rs"
+    ]
+  },
+  {
+    "id": "V081-2",
+    "arms": [
+      "Direct",
+      "Reconsider"
+    ],
+    "files": [
+      "crates/languages/src/lib.rs",
+      "crates/remote/src/transport.rs"
+    ]
+  },
+  {
+    "id": "V083-0",
+    "arms": [
+      "README",
+      "Reconsider"
+    ],
+    "files": []
+  },
+  {
+    "id": "V083-1",
+    "arms": [
+      "Words"
+    ],
+    "files": [
+      "Classes/AppDelegate.h",
+      "Classes/AppDelegate.m"
+    ]
+  },
+  {
+    "id": "V083-2",
+    "arms": [
+      "Direct"
+    ],
+    "files": [
+      "Classes/ViewController.m",
+      "Classes/XANPDFScrollView.m"
+    ]
+  },
+  {
+    "id": "V086-0",
+    "arms": [
+      "README",
+      "Reconsider"
+    ],
+    "files": []
+  },
+  {
+    "id": "V086-1",
+    "arms": [
+      "Words"
+    ],
+    "files": [
+      ".bowerrc",
+      "assets/webrender.html"
+    ]
+  },
+  {
+    "id": "V086-2",
+    "arms": [
+      "Direct"
+    ],
+    "files": [
+      "LICENSE",
+      "package.json"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "V081-0": {},
+  "V081-1": {},
+  "V081-2": {},
+  "V083-0": {},
+  "V083-1": {},
+  "V083-2": {
+    "width": {
+      "value": "X",
+      "path": "Classes/XANPDFScrollView.m",
+      "lines": [[376, 408], [410, 414]],
+      "scope": "The initial fit after cropping a tall page can leave unused width. This does not rule out manually matching the width."
+    },
+    "zoomLock": {
+      "value": "X",
+      "path": "Classes/XANPDFScrollView.m",
+      "lines": [[258, 264], [278, 284], [376, 408], [478, 492]],
+      "scope": "The example permits changes in scale even when the crop toggle is on."
+    }
+  },
+  "V086-0": {},
+  "V086-1": {},
+  "V086-2": {}
+}

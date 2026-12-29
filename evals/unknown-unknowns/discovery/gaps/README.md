@@ -1,5 +1,13 @@
 # Which requirement still lacks evidence?
 
+**What can two files add?** On [three disputed projects](reconsider/README.md)
+ordinary selection found a cited conflict in a PDF viewer. Selection
+with a reminder to reconsider produced no new cited checks. The
+omitted Android tag may have settled the platform question earlier.
+In a [local job review](batch/records/README.md)
+the host checked every available file, even when the question asked
+only what the status panel reported.
+
 **Would another answer change the decision?** In a [small executable
 test](bindings/README.md), a reader showed that two unknowns could
 already rule out the combination. In a [real request](batch/README.md),
