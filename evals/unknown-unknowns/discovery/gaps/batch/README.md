@@ -40,6 +40,10 @@ In a [paired follow-up](decision/README.md), one file contained just
 the title. That settled whether both bodies were present. Listing
 every missing body still required checking the second file.
 
+With [no filename or check supplied](records/README.md), a host
+found a missing observation even when the second text file had
+the same length as a successful one. It read every available file.
+
 ## Limits
 
 The old scores describe the excerpts actually supplied. They remain
