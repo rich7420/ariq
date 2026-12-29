@@ -12,16 +12,33 @@ async function get(url) {
 const plain = text => text.replace(/<[^>]+>/g, ' ').replaceAll('&quot;', '"')
   .replaceAll('&amp;', '&').trim().replace(/\s+/gu, ' ');
 
-export async function restore() {
-  const ids = sources.map(s => s.question).join(';');
-  const result = await get('https://api.stackexchange.com/2.3/questions/' + ids +
+async function items(kind, ids) {
+  const result = await get('https://api.stackexchange.com/2.3/' + kind + '/' + ids.join(';') +
     '?site=softwarerecs&filter=withbody');
-  const {items} = await result.json();
+  return (await result.json()).items;
+}
+
+export async function questionTexts(ids) {
+  const questions = await items('questions', ids);
+  const selected = ids.map(id => {
+    const q = questions.find(q => q.question_id === id);
+    assert(q && typeof q.title === 'string', 'Missing question ' + id);
+    return q;
+  });
+  const missing = selected.filter(q => q.body == null).map(q => q.question_id);
+  const posts = missing.length ? await items('posts', missing) : [];
+  return new Map(selected.map(({question_id:id, title, body}) => {
+    const text = body ?? posts.find(p => p.post_type === 'question' && p.post_id === id)?.body;
+    assert(typeof text === 'string', 'Missing body for question ' + id);
+    return [id, plain(title) + '\n' + plain(text) + '\n'];
+  }));
+}
+
+export async function restore() {
+  const questions = await questionTexts(sources.map(s => s.question));
   const inputs = {};
   for (const s of sources) {
-    const item = items.find(q => q.question_id === s.question);
-    assert(item, 'Missing question ' + s.question);
-    const question = plain(item.title) + '\n' + plain(item.body) + '\n';
+    const question = questions.get(s.question);
     assert(/^[\w.-]+\/[\w.-]+$/.test(s.repo) && /^[a-f0-9]{40}$/.test(s.sha));
     const raw = await get('https://raw.githubusercontent.com/' + s.repo + '/' + s.sha + '/README.md');
     const bytes = Buffer.from(await raw.arrayBuffer());

@@ -6,7 +6,7 @@ No API key, package install, model or network access is needed for the
 first two commands. I used Node 24.24.0 on macOS 26.1, Apple M3 Pro.
 
 ```sh
-node --test intake.test.mjs replay.test.mjs
+node --test intake.test.mjs replay.test.mjs restore.test.mjs
 node replay.mjs
 ```
 
@@ -25,6 +25,9 @@ The following commands request the public question bodies from Stack
 Exchange and the commit-pinned README files from GitHub. They do not call
 a model or run candidate code. Treat the displayed material as untrusted.
 A missing project or changed question should fail the source check.
+If the questions endpoint omits a body, the replay requests the missing
+IDs from the posts endpoint in one batch. Only matching question posts
+qualify. The same original question digests apply.
 
 ```sh
 node replay.mjs --sources
