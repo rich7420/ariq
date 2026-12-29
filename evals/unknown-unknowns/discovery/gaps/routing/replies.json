@@ -1,0 +1,5 @@
+[
+  {"task":"T06","key":"os","need":"Which operating system does this requester run on?","post":31209,"comment":44821,"delay":58098,"bytes":197,"sha256":"baa836f2e860241a4cd8fad61f5b84cb6fd2c6ac67e21f55f3f2fe60d1cf4852"},
+  {"task":"T09","key":"language","need":"Is the implementation language prescribed for this user?","post":61360,"comment":82078,"delay":3800,"bytes":130,"sha256":"5f26303d46aa8ff98c758f9e514905fc7c63968190463ddcbf39f7176aa47344"},
+  {"task":"T12","key":"server","need":"Which OS runs on the remote server for this user?","post":32022,"comment":46295,"delay":130738,"bytes":82,"sha256":"03a35ba09404e0c470a7f8dadc4af66496f6df22572256cc7cb6b5b7345ff7b2"}
+]
