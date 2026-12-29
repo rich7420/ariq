@@ -1,0 +1,122 @@
+[
+  {
+    "args": [
+      "alpha",
+      "alpha",
+      "a.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "alpha"
+      ],
+      "sources": [
+        "a.js"
+      ]
+    }
+  },
+  {
+    "args": [
+      "alpha",
+      "alpha",
+      "b.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "alpha"
+      ],
+      "sources": [
+        "b.js"
+      ]
+    }
+  },
+  {
+    "args": [
+      "alpha",
+      "beta",
+      "a.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "alpha"
+      ],
+      "sources": [
+        "a.js"
+      ]
+    }
+  },
+  {
+    "args": [
+      "alpha",
+      "beta",
+      "b.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "beta"
+      ],
+      "sources": [
+        "b.js"
+      ]
+    }
+  },
+  {
+    "args": [
+      "beta",
+      "alpha",
+      "a.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "beta"
+      ],
+      "sources": [
+        "a.js"
+      ]
+    }
+  },
+  {
+    "args": [
+      "beta",
+      "alpha",
+      "b.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "alpha"
+      ],
+      "sources": [
+        "b.js"
+      ]
+    }
+  },
+  {
+    "args": [
+      "beta",
+      "beta",
+      "a.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "beta"
+      ],
+      "sources": [
+        "a.js"
+      ]
+    }
+  },
+  {
+    "args": [
+      "beta",
+      "beta",
+      "b.js"
+    ],
+    "output": {
+      "sourcesContent": [
+        "beta"
+      ],
+      "sources": [
+        "b.js"
+      ]
+    }
+  }
+]

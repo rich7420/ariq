@@ -1,0 +1,13 @@
+id	pair	fit	ask	extra	grounded
+B01	SS	yes	stop	0	1
+B02	XX	no	stop	0	1
+B03	XS	no	stop	0	1
+B04	SX	no	stop	0	1
+B05	US	open	a.js	0	1
+B06	UX	no	b.js	0	1
+B07	UU	open	source	0	1
+B08	UU	no	source	0	1
+B09	SU	open	source	0	1
+B10	XU	no	source	0	1
+B11	SS	yes	stop	0	1
+B12	XX	no	stop	0	1
