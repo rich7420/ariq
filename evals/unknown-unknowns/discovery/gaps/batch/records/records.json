@@ -1,0 +1,30 @@
+{
+  "P": {
+    "data/ingest/incoming/web_example_org_01.html": "<html><head><title>Field journal</title></head><body><article><p>Six irises bloomed along the north bank this morning.</p></article></body></html>                                                                                                                                      ",
+    "data/ingest/parsed/web_example_org_01.html.parsed.txt": "Field journal\n\nSix irises bloomed along the north bank this morning.\n",
+    "data/ingest/incoming/web_example_org_02.html": "<html><head><title>Field journal</title></head><body><article><p>The first maple leaf opened next to the footbridge today.</p></article></body></html>                                                                                                                                  ",
+    "data/ingest/parsed/web_example_org_02.html.parsed.txt": "Field journal\n\nThe first maple leaf opened next to the footbridge today.\n",
+    "job.json": "{\n  \"total\": 2,\n  \"completed\": 2,\n  \"saved\": 2,\n  \"failed\": 0,\n  \"finished\": true,\n  \"results\": [\n    {\n      \"url\": \"https://example.org/first\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_01.html\"\n    },\n    {\n      \"url\": \"https://example.org/second\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_02.html\"\n    }\n  ]\n}\n"
+  },
+  "T": {
+    "data/ingest/incoming/web_example_org_01.html": "<html><head><title>Field journal</title></head><body><article><p>Six irises bloomed along the north bank this morning.</p></article></body></html>                                                                                                                                      ",
+    "data/ingest/parsed/web_example_org_01.html.parsed.txt": "Field journal\n\nSix irises bloomed along the north bank this morning.\n",
+    "data/ingest/incoming/web_example_org_02.html": "<html><head><title>Field journal</title></head><body><article><svg width=\"600\" height=\"30\"><text x=\"4\" y=\"20\">The first maple leaf opened next to the footbridge today.</text></svg></article></body></html>                                                                            ",
+    "data/ingest/parsed/web_example_org_02.html.parsed.txt": "Field journal\n",
+    "job.json": "{\n  \"total\": 2,\n  \"completed\": 2,\n  \"saved\": 2,\n  \"failed\": 0,\n  \"finished\": true,\n  \"results\": [\n    {\n      \"url\": \"https://example.org/first\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_01.html\"\n    },\n    {\n      \"url\": \"https://example.org/second\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_02.html\"\n    }\n  ]\n}\n"
+  },
+  "N": {
+    "data/ingest/incoming/web_example_org_01.html": "<html><head><title>Field journal</title></head><body><article><p>Six irises bloomed along the north bank this morning.</p></article></body></html>                                                                                                                                      ",
+    "data/ingest/parsed/web_example_org_01.html.parsed.txt": "Field journal\n\nSix irises bloomed along the north bank this morning.\n",
+    "data/ingest/incoming/web_example_org_02.html": "<html><head><title>Field journal</title></head><body><nav><p>Click here for account settings, support and information.</p></nav><article><svg width=\"600\" height=\"30\"><text x=\"4\" y=\"20\">The first maple leaf opened next to the footbridge today.</text></svg></article></body></html> ",
+    "data/ingest/parsed/web_example_org_02.html.parsed.txt": "Field journal\n\nClick here for account settings, support and information.\n",
+    "job.json": "{\n  \"total\": 2,\n  \"completed\": 2,\n  \"saved\": 2,\n  \"failed\": 0,\n  \"finished\": true,\n  \"results\": [\n    {\n      \"url\": \"https://example.org/first\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_01.html\"\n    },\n    {\n      \"url\": \"https://example.org/second\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_02.html\"\n    }\n  ]\n}\n"
+  },
+  "F": {
+    "data/ingest/incoming/web_example_org_01.html": "<html><head><title>Field journal</title></head><body><article><svg width=\"600\" height=\"30\"><text x=\"4\" y=\"20\">Six irises bloomed along the north bank this morning.</text></svg></article></body></html>                                                                                ",
+    "data/ingest/parsed/web_example_org_01.html.parsed.txt": "Field journal\n",
+    "data/ingest/incoming/web_example_org_02.html": "<html><head><title>Field journal</title></head><body><article><p>The first maple leaf opened next to the footbridge today.</p></article></body></html>                                                                                                                                  ",
+    "data/ingest/parsed/web_example_org_02.html.parsed.txt": "Field journal\n\nThe first maple leaf opened next to the footbridge today.\n",
+    "job.json": "{\n  \"total\": 2,\n  \"completed\": 2,\n  \"saved\": 2,\n  \"failed\": 0,\n  \"finished\": true,\n  \"results\": [\n    {\n      \"url\": \"https://example.org/first\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_01.html\"\n    },\n    {\n      \"url\": \"https://example.org/second\",\n      \"status\": \"saved\",\n      \"file\": \"web_example_org_02.html\"\n    }\n  ]\n}\n"
+  }
+}
