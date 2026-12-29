@@ -1,11 +1,16 @@
 # Which requirement still lacks evidence?
 
+**Can a later action change the answer?** A [reader of a PDF
+example](reconsider/follow/README.md) saw the configured tap count
+and asked whether cropping changed it. It checked the rest of the
+layout method. Its answer omitted the newly read lines.
+
 **What can two files add?** On [three disputed projects](reconsider/README.md)
 ordinary selection found a cited conflict in a PDF viewer. Selection
 with a reminder to reconsider produced no new cited checks. The
 omitted Android tag may have settled the platform question earlier.
-In a [local job review](batch/records/README.md)
-the host checked every available file, even when the question asked
+In a [local job review](batch/records/README.md) the host checked
+every available file, even when the question asked
 only what the status panel reported.
 
 **Would another answer change the decision?** In a [small executable

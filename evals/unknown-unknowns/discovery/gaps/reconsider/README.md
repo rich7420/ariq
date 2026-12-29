@@ -60,6 +60,11 @@ still leave the user with a less complete list of gaps.
   replay](slices/README.md) the default 400 lines included the
   gesture registration and ended before the handler.
 
+In the [live host follow-up](follow/README.md), both readers of
+those first 400 lines requested exactly the remaining 95. In a
+separate control, a host pointed out that a setting could change
+after cropping. The initial value was already visible.
+
 ## Reproduce
 
 From this folder with Node 20 or later, the offline check recomputes
