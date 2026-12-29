@@ -56,8 +56,9 @@ still leave the user with a less complete list of gaps.
 - **Keep the current defaults.** These runs provide no evidence of
   a better default instruction, independent discovery of another
   project, user learning, or cheaper completion of the task. They
-  use bounded source excerpts outside ARIQ. A separate question is
-  whether the ordinary tool response exposes the decisive lines.
+  use bounded source excerpts outside ARIQ. In a [separate MCP
+  replay](slices/README.md) the default 400 lines included the
+  gesture registration and ended before the handler.
 
 ## Reproduce
 
