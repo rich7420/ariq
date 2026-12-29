@@ -1,0 +1,28 @@
+{
+  "file": {
+    "bytes": 27,
+    "sha256": "7a13c32c19f7f5a074fffa5f13cf6aa911e324bfc157fac80625a2b91d1a49a3"
+  },
+  "order": [
+    {
+      "id": "2-list",
+      "bytes": 733,
+      "sha256": "52e34cdf3672368f501fe198ff76ba77858ba3fbe96988d08165651e634a8f57"
+    },
+    {
+      "id": "2-both",
+      "bytes": 712,
+      "sha256": "a47b9bdbf0cdb58bff102f242929fd6774c2ff43c6904ab85e3922dc156d0edd"
+    },
+    {
+      "id": "1-both",
+      "bytes": 697,
+      "sha256": "5647b108932836894b3da2e38b55ab94ac4ba05d11b86b511719ffad63ec191f"
+    },
+    {
+      "id": "1-list",
+      "bytes": 718,
+      "sha256": "9a82de969117a532449a918b710ab1dfd73a594416f42548342ddbbbf89ff2b9"
+    }
+  ]
+}
