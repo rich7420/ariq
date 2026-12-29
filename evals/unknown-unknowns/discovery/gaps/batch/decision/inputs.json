@@ -1,0 +1,42 @@
+[
+  {
+    "id": "2-list",
+    "bytes": 720,
+    "sha256": "860827bda641a7d2e6448d4cb3f947342d208e663a2bd19696978c11ec4febbe"
+  },
+  {
+    "id": "2-both",
+    "bytes": 699,
+    "sha256": "0c291482ecef169be28815125b9af0c37b3be1e954d14da1ad026fb7223da3f2"
+  },
+  {
+    "id": "4-list",
+    "bytes": 716,
+    "sha256": "0024bf4ab0c9fb57e761174a2be10a48504333c3de665e8f70630c08e9df5a4d"
+  },
+  {
+    "id": "3-list",
+    "bytes": 732,
+    "sha256": "2eccea1c7e9d34d410b9c49553d3c5b6598b9558935f0f88ae2f832113247b92"
+  },
+  {
+    "id": "4-both",
+    "bytes": 695,
+    "sha256": "f2232d7b1c6b55e43820b2b59d931dff0375542b0cef8a7c3377396bf333e45b"
+  },
+  {
+    "id": "1-both",
+    "bytes": 684,
+    "sha256": "13ecfd0a230182ccee935c7d43765a8980b429bf7849ba70184b2aa292c9f21d"
+  },
+  {
+    "id": "3-both",
+    "bytes": 711,
+    "sha256": "4ef55263efa9b63ab4e305fed5f804c2030d1be7ff61897c8d6616b26a0d2d8f"
+  },
+  {
+    "id": "1-list",
+    "bytes": 705,
+    "sha256": "3d76ad51c6177123efb5ede94fb1d0ba9fc3cf8694c67bb0f621ad7dc577b116"
+  }
+]
