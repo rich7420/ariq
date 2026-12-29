@@ -12,6 +12,8 @@ required an extra call per case. I would keep ARIQ's current workflow.
 The [follow-up on 13 original requests](intake/README.md) removes the
 rewritten task cards, including the hints about what to check and what
 would count as a near miss. It uses a separate set of questions.
+The [source comparison](routing/README.md) then gives the reader
+one named gap and a choice of documentation, code, a question or stopping.
 
 ## Where the reader lost a requirement
 

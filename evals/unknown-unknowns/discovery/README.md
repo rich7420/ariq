@@ -23,8 +23,8 @@ It changes no runtime, skill or search budget.
 [All 15 candidates on four unresolved questions](census/RESULTS.md) ·
 [One extra instruction on another 24 questions](combination/RESULTS.md) ·
 [Four matching picks](combination/agreement/RESULTS.md) ·
-[Which requirement lacks evidence?](gaps/README.md) ·
-[13 original requests](gaps/intake/README.md) ·
+[Evidence gaps](gaps/README.md) · [13 requests](gaps/intake/README.md) ·
+[Source choice](gaps/routing/README.md) ·
 [Input hashes](SEALS.sha256)
 
 ## A miss and a useful next search are different predictions

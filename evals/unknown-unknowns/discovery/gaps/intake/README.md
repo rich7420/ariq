@@ -12,6 +12,9 @@ keep ordinary review as the default on this evidence.
 [Results](RESULTS.md) · [Each question and answer](TRIALS.md) ·
 [Protocol](PLAN.md) · [Reproduce offline](REPLAY.md)
 
+The [next comparison](../routing/README.md) reuses the ten distinct
+open checks nominated here and tests which source can resolve each one.
+
 | First assessment | Exact gap sets out of 13 | Unverified identified out of 46 | Supported checks flagged as gaps out of 34 | Targeted hits on 10 reads | Calls |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | D · Ordinary review | 8–9 | 44 | 3–5 | 2 | 13 |
