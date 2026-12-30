@@ -1,5 +1,10 @@
 # Which requirement still lacks evidence?
 
+**Would a different gap require a different file?** In [13 original
+requests](routing/README.md#when-does-the-named-check-require-a-different-source),
+only two pairs with the same question and offered path had evidence
+for both checks. Each pair could use the same source for both.
+
 **Which missing line matters for this input?** In [three libraries](overrides/README.md)
 the reader named a missing fact before six reads. With the same
 excerpts and different inputs it stopped six times. We explicitly

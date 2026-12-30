@@ -10,6 +10,9 @@ resolve an additional nominated check beyond the README.
 [Post-hoc checks](SENSITIVITY.md) · [Reproduce offline](REPLAY.md) ·
 [Plan](PLAN.md) · [Final answers](answers.jsonl)
 
+The [matched comparisons](#when-does-the-named-check-require-a-different-source)
+show how often these questions can test whether a different check needs a different source.
+
 For a later question about [meeting all requirements](#when-would-a-read-settle-the-whole-request),
 I reconstructed the original requests after the two comparisons.
 
@@ -143,6 +146,67 @@ their scores. It adds no reader calls or selector comparison. There
 are no observed product answers for the ask option. These are selected
 requests with an authored reference and repeated readings of the
 same evidence. READY is a reader judgment. There is no user outcome.
+
+## When does the named check require a different source?
+
+**Only two pairs have evidence for both checks when the question and
+offered code path stay fixed. In each pair one file covers both.**
+This limits what the earlier scores can tell us about the value of
+naming a gap for source selection.
+
+For example, both selectors chose code for MySQL and the README for
+JDBC on [T13](TRIALS.md#t13). Yet the same [test reading](answers.jsonl#L72)
+cited the MySQL setup and the JDBC connection. Choosing code twice
+would also earn both hits. On [T12](TRIALS.md#t12) the
+[README reading](answers.jsonl#L36) covered both the license and
+the claimed memory footprint. These are documentary judgments.
+
+I regrouped the 46 initially unverified product checks after seeing
+the results. Within the ten nominations no two share both question
+and path. The other panel contributes 62 unordered pairs, and two
+more cross panels. Of those 64, **62 lack an eligible source for at
+least one side**. Both covered pairs have different option orders.
+Holding order fixed as well leaves two pairs, neither covered.
+Pairs reuse the same 13 questions, file readings and choices.
+
+The [counts](SWITCHES.md) use the original reference and, separately,
+the readings that passed the citation rule. For each group I chose
+the better of always reading the README and always reading the
+assigned code. This hindsight comparison credits the checks each
+action covers. Allowing a different action per check adds zero to
+the 13 reference opportunities and zero to the 12 cited hits. The
+path itself was [chosen with the check in view](PLAN.md#source-budget-and-prior-decisions).
+This calculation says nothing about how to select that path, learn
+the better action, or predict the outcome of asking the requester.
+
+Grouping by question alone compares **action types**. For example,
+both MySQL and offset can use code, but one gets `MySQLTest.java`
+and the other gets `LimitAndOffsetTest.java`. The sole pair that
+requires different action types under the reference is
+[T01](TRIALS.md#t01). Only the README qualified for hosting, and
+only code qualified for incomplete measurements. The offered paths
+also differed, `App.tsx` and `csv.ts` respectively.
+The [README reader](answers.jsonl#L127) wanted deployment
+instructions. Requiring a cited hit or dropping hosting support
+removes that pair. The table also admits code evidence for
+[T05.computers and T08.hold](PLAN.md#reference-and-citation-rule)
+one at a time. These variants change availability only.
+
+Equal coverage can hide a different error. On [T08](TRIALS.md#t08)
+both selectors picked the [code reading](answers.jsonl#L119) for
+stopping additional buzzes and the [README reading](answers.jsonl#L3)
+for allowing oral questions. The original rubric marked both
+conclusions unsupported. A temporary lock can reopen. Listing three
+question sources leaves other modes uncertain. Reading the README
+for the lock and the code for oral questions left both checks open.
+Accepting a temporary lock would change how we interpret this example.
+
+Run `node --test switches.test.mjs` and
+`node switches.mjs | diff - SWITCHES.md` here. This reuses the
+[recorded choices and shared readings](REPLAY.md), with no new
+model sessions. A stronger comparison would present the same files
+in the same order for two checks, with evidence for one only in the
+README and for the other only in code.
 
 ## What I would keep in ARIQ
 
