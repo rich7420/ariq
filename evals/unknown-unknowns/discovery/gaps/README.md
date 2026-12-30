@@ -1,5 +1,10 @@
 # Which requirement still lacks evidence?
 
+**Do the two examples work together?** One reader flagged a
+[MySQL request with pagination tested on HSQLDB](routing/paging/README.md).
+In a small MySQL run, the requested limit and offset worked together.
+Omitting the limit exposed a dialect difference.
+
 **Would a different gap require a different file?** In [13 original
 requests](routing/README.md#when-does-the-named-check-require-a-different-source),
 only two pairs with the same question and offered path had evidence

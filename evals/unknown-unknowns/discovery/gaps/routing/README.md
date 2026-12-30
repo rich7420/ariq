@@ -13,6 +13,11 @@ resolve an additional nominated check beyond the README.
 The [matched comparisons](#when-does-the-named-check-require-a-different-source)
 show how often these questions can test whether a different check needs a different source.
 
+In a [separate execution on T13](paging/README.md), the reader
+noticed the pagination example used a different database. A new
+MySQL caller returned the requested page with limit and offset,
+and raised a syntax error with offset alone.
+
 For a later question about [meeting all requirements](#when-would-a-read-settle-the-whole-request),
 I reconstructed the original requests after the two comparisons.
 

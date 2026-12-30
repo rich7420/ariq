@@ -1,0 +1,113 @@
+engine	limit	offset	method	sql	values	ids	state	code
+hsql	null	null	mapper	select id from page_items order by id	[]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	null	jdbc	select id from page_items order by id	[]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	0	mapper	select id from page_items order by id offset ? rows	[0]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	0	jdbc	select id from page_items order by id offset ? rows	[0]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	1	mapper	select id from page_items order by id offset ? rows	[1]	[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	1	jdbc	select id from page_items order by id offset ? rows	[1]	[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	22	mapper	select id from page_items order by id offset ? rows	[22]	[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	22	jdbc	select id from page_items order by id offset ? rows	[22]	[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	null	64	mapper	select id from page_items order by id offset ? rows	[64]	[65]	OK	0
+hsql	null	64	jdbc	select id from page_items order by id offset ? rows	[64]	[65]	OK	0
+hsql	null	65	mapper	select id from page_items order by id offset ? rows	[65]	[]	OK	0
+hsql	null	65	jdbc	select id from page_items order by id offset ? rows	[65]	[]	OK	0
+hsql	null	66	mapper	select id from page_items order by id offset ? rows	[66]	[]	OK	0
+hsql	null	66	jdbc	select id from page_items order by id offset ? rows	[66]	[]	OK	0
+hsql	1	null	mapper	select id from page_items order by id limit ?	[1]	[1]	OK	0
+hsql	1	null	jdbc	select id from page_items order by id limit ?	[1]	[1]	OK	0
+hsql	1	0	mapper	select id from page_items order by id limit ? offset ?	[1, 0]	[1]	OK	0
+hsql	1	0	jdbc	select id from page_items order by id limit ? offset ?	[1, 0]	[1]	OK	0
+hsql	1	1	mapper	select id from page_items order by id limit ? offset ?	[1, 1]	[2]	OK	0
+hsql	1	1	jdbc	select id from page_items order by id limit ? offset ?	[1, 1]	[2]	OK	0
+hsql	1	22	mapper	select id from page_items order by id limit ? offset ?	[1, 22]	[23]	OK	0
+hsql	1	22	jdbc	select id from page_items order by id limit ? offset ?	[1, 22]	[23]	OK	0
+hsql	1	64	mapper	select id from page_items order by id limit ? offset ?	[1, 64]	[65]	OK	0
+hsql	1	64	jdbc	select id from page_items order by id limit ? offset ?	[1, 64]	[65]	OK	0
+hsql	1	65	mapper	select id from page_items order by id limit ? offset ?	[1, 65]	[]	OK	0
+hsql	1	65	jdbc	select id from page_items order by id limit ? offset ?	[1, 65]	[]	OK	0
+hsql	1	66	mapper	select id from page_items order by id limit ? offset ?	[1, 66]	[]	OK	0
+hsql	1	66	jdbc	select id from page_items order by id limit ? offset ?	[1, 66]	[]	OK	0
+hsql	3	null	mapper	select id from page_items order by id limit ?	[3]	[1, 2, 3]	OK	0
+hsql	3	null	jdbc	select id from page_items order by id limit ?	[3]	[1, 2, 3]	OK	0
+hsql	3	0	mapper	select id from page_items order by id limit ? offset ?	[3, 0]	[1, 2, 3]	OK	0
+hsql	3	0	jdbc	select id from page_items order by id limit ? offset ?	[3, 0]	[1, 2, 3]	OK	0
+hsql	3	1	mapper	select id from page_items order by id limit ? offset ?	[3, 1]	[2, 3, 4]	OK	0
+hsql	3	1	jdbc	select id from page_items order by id limit ? offset ?	[3, 1]	[2, 3, 4]	OK	0
+hsql	3	22	mapper	select id from page_items order by id limit ? offset ?	[3, 22]	[23, 24, 25]	OK	0
+hsql	3	22	jdbc	select id from page_items order by id limit ? offset ?	[3, 22]	[23, 24, 25]	OK	0
+hsql	3	64	mapper	select id from page_items order by id limit ? offset ?	[3, 64]	[65]	OK	0
+hsql	3	64	jdbc	select id from page_items order by id limit ? offset ?	[3, 64]	[65]	OK	0
+hsql	3	65	mapper	select id from page_items order by id limit ? offset ?	[3, 65]	[]	OK	0
+hsql	3	65	jdbc	select id from page_items order by id limit ? offset ?	[3, 65]	[]	OK	0
+hsql	3	66	mapper	select id from page_items order by id limit ? offset ?	[3, 66]	[]	OK	0
+hsql	3	66	jdbc	select id from page_items order by id limit ? offset ?	[3, 66]	[]	OK	0
+hsql	66	null	mapper	select id from page_items order by id limit ?	[66]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	null	jdbc	select id from page_items order by id limit ?	[66]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	0	mapper	select id from page_items order by id limit ? offset ?	[66, 0]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	0	jdbc	select id from page_items order by id limit ? offset ?	[66, 0]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	1	mapper	select id from page_items order by id limit ? offset ?	[66, 1]	[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	1	jdbc	select id from page_items order by id limit ? offset ?	[66, 1]	[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	22	mapper	select id from page_items order by id limit ? offset ?	[66, 22]	[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	22	jdbc	select id from page_items order by id limit ? offset ?	[66, 22]	[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+hsql	66	64	mapper	select id from page_items order by id limit ? offset ?	[66, 64]	[65]	OK	0
+hsql	66	64	jdbc	select id from page_items order by id limit ? offset ?	[66, 64]	[65]	OK	0
+hsql	66	65	mapper	select id from page_items order by id limit ? offset ?	[66, 65]	[]	OK	0
+hsql	66	65	jdbc	select id from page_items order by id limit ? offset ?	[66, 65]	[]	OK	0
+hsql	66	66	mapper	select id from page_items order by id limit ? offset ?	[66, 66]	[]	OK	0
+hsql	66	66	jdbc	select id from page_items order by id limit ? offset ?	[66, 66]	[]	OK	0
+mysql	null	null	mapper	select id from page_items order by id	[]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	null	null	jdbc	select id from page_items order by id	[]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	null	0	mapper	select id from page_items order by id offset ? rows	[0]	-	42000	1064
+mysql	null	0	jdbc	select id from page_items order by id offset ? rows	[0]	-	42000	1064
+mysql	null	1	mapper	select id from page_items order by id offset ? rows	[1]	-	42000	1064
+mysql	null	1	jdbc	select id from page_items order by id offset ? rows	[1]	-	42000	1064
+mysql	null	22	mapper	select id from page_items order by id offset ? rows	[22]	-	42000	1064
+mysql	null	22	jdbc	select id from page_items order by id offset ? rows	[22]	-	42000	1064
+mysql	null	64	mapper	select id from page_items order by id offset ? rows	[64]	-	42000	1064
+mysql	null	64	jdbc	select id from page_items order by id offset ? rows	[64]	-	42000	1064
+mysql	null	65	mapper	select id from page_items order by id offset ? rows	[65]	-	42000	1064
+mysql	null	65	jdbc	select id from page_items order by id offset ? rows	[65]	-	42000	1064
+mysql	null	66	mapper	select id from page_items order by id offset ? rows	[66]	-	42000	1064
+mysql	null	66	jdbc	select id from page_items order by id offset ? rows	[66]	-	42000	1064
+mysql	1	null	mapper	select id from page_items order by id limit ?	[1]	[1]	OK	0
+mysql	1	null	jdbc	select id from page_items order by id limit ?	[1]	[1]	OK	0
+mysql	1	0	mapper	select id from page_items order by id limit ? offset ?	[1, 0]	[1]	OK	0
+mysql	1	0	jdbc	select id from page_items order by id limit ? offset ?	[1, 0]	[1]	OK	0
+mysql	1	1	mapper	select id from page_items order by id limit ? offset ?	[1, 1]	[2]	OK	0
+mysql	1	1	jdbc	select id from page_items order by id limit ? offset ?	[1, 1]	[2]	OK	0
+mysql	1	22	mapper	select id from page_items order by id limit ? offset ?	[1, 22]	[23]	OK	0
+mysql	1	22	jdbc	select id from page_items order by id limit ? offset ?	[1, 22]	[23]	OK	0
+mysql	1	64	mapper	select id from page_items order by id limit ? offset ?	[1, 64]	[65]	OK	0
+mysql	1	64	jdbc	select id from page_items order by id limit ? offset ?	[1, 64]	[65]	OK	0
+mysql	1	65	mapper	select id from page_items order by id limit ? offset ?	[1, 65]	[]	OK	0
+mysql	1	65	jdbc	select id from page_items order by id limit ? offset ?	[1, 65]	[]	OK	0
+mysql	1	66	mapper	select id from page_items order by id limit ? offset ?	[1, 66]	[]	OK	0
+mysql	1	66	jdbc	select id from page_items order by id limit ? offset ?	[1, 66]	[]	OK	0
+mysql	3	null	mapper	select id from page_items order by id limit ?	[3]	[1, 2, 3]	OK	0
+mysql	3	null	jdbc	select id from page_items order by id limit ?	[3]	[1, 2, 3]	OK	0
+mysql	3	0	mapper	select id from page_items order by id limit ? offset ?	[3, 0]	[1, 2, 3]	OK	0
+mysql	3	0	jdbc	select id from page_items order by id limit ? offset ?	[3, 0]	[1, 2, 3]	OK	0
+mysql	3	1	mapper	select id from page_items order by id limit ? offset ?	[3, 1]	[2, 3, 4]	OK	0
+mysql	3	1	jdbc	select id from page_items order by id limit ? offset ?	[3, 1]	[2, 3, 4]	OK	0
+mysql	3	22	mapper	select id from page_items order by id limit ? offset ?	[3, 22]	[23, 24, 25]	OK	0
+mysql	3	22	jdbc	select id from page_items order by id limit ? offset ?	[3, 22]	[23, 24, 25]	OK	0
+mysql	3	64	mapper	select id from page_items order by id limit ? offset ?	[3, 64]	[65]	OK	0
+mysql	3	64	jdbc	select id from page_items order by id limit ? offset ?	[3, 64]	[65]	OK	0
+mysql	3	65	mapper	select id from page_items order by id limit ? offset ?	[3, 65]	[]	OK	0
+mysql	3	65	jdbc	select id from page_items order by id limit ? offset ?	[3, 65]	[]	OK	0
+mysql	3	66	mapper	select id from page_items order by id limit ? offset ?	[3, 66]	[]	OK	0
+mysql	3	66	jdbc	select id from page_items order by id limit ? offset ?	[3, 66]	[]	OK	0
+mysql	66	null	mapper	select id from page_items order by id limit ?	[66]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	null	jdbc	select id from page_items order by id limit ?	[66]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	0	mapper	select id from page_items order by id limit ? offset ?	[66, 0]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	0	jdbc	select id from page_items order by id limit ? offset ?	[66, 0]	[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	1	mapper	select id from page_items order by id limit ? offset ?	[66, 1]	[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	1	jdbc	select id from page_items order by id limit ? offset ?	[66, 1]	[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	22	mapper	select id from page_items order by id limit ? offset ?	[66, 22]	[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	22	jdbc	select id from page_items order by id limit ? offset ?	[66, 22]	[23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65]	OK	0
+mysql	66	64	mapper	select id from page_items order by id limit ? offset ?	[66, 64]	[65]	OK	0
+mysql	66	64	jdbc	select id from page_items order by id limit ? offset ?	[66, 64]	[65]	OK	0
+mysql	66	65	mapper	select id from page_items order by id limit ? offset ?	[66, 65]	[]	OK	0
+mysql	66	65	jdbc	select id from page_items order by id limit ? offset ?	[66, 65]	[]	OK	0
+mysql	66	66	mapper	select id from page_items order by id limit ? offset ?	[66, 66]	[]	OK	0
+mysql	66	66	jdbc	select id from page_items order by id limit ? offset ?	[66, 66]	[]	OK	0
