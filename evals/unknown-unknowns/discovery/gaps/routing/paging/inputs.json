@@ -1,0 +1,36 @@
+{
+  "project.tar.gz": {
+    "url": "https://codeload.github.com/mybatis/mybatis-dynamic-sql/tar.gz/5d69f004aa5c7d6feafdfa06453a8e0b1793a095",
+    "bytes": 385548,
+    "sha256": "6f6a7bc9b5f45c1f266955db873773259bc7506188cf458cada2c0ac0209d9ee"
+  },
+  "mysql.tar.gz": {
+    "url": "https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13.1-macos15-arm64.tar.gz",
+    "bytes": 165361031,
+    "sha256": "037e10356421005ad693e62dba823912861f5949facfe7aeca56626d29e01b89"
+  },
+  "mybatis-3.6.0.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/mybatis/mybatis/3.6.0/mybatis-3.6.0.jar",
+    "bytes": 1840219,
+    "sha256": "5fd814b030ae4981aac1a6a1e6e6667bea4483d89ee2d22b6571b93d53664bdd"
+  },
+  "hsqldb-2.7.4.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/hsqldb/hsqldb/2.7.4/hsqldb-2.7.4.jar",
+    "bytes": 1662185,
+    "sha256": "5fab2bb4384ac06b762638c8fa2740c944b8d080e4796c0c6c2af8b90dd4e5ad"
+  },
+  "jspecify-1.0.1.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+    "bytes": 3064,
+    "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
+  },
+  "mysql-connector-j-26.10.0.jar": {
+    "url": "https://repo.maven.apache.org/maven2/com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar",
+    "bytes": 2618793,
+    "sha256": "cef70caf532833c9ab8f41f74773ce22c08bf503fad215c9c2ee1e9db87e759e"
+  },
+  "request": {
+    "bytes": 23309,
+    "sha256": "2c3fb065b726735fa8352eb54d6802fb48b13432d13c35b99b8f2485a0f44285"
+  }
+}
