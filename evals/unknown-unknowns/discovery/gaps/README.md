@@ -1,5 +1,11 @@
 # Which requirement still lacks evidence?
 
+**Which missing line matters for this input?** In [three libraries](overrides/README.md)
+the reader named a missing fact before six reads. With the same
+excerpts and different inputs it stopped six times. We explicitly
+asked for a status. A hand-written rule that follows each local
+branch made the same choices.
+
 **Can a later action change the answer?** A [reader of a PDF
 example](reconsider/follow/README.md) saw the configured tap count
 and asked whether cropping changed it. It checked the rest of the

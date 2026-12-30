@@ -1,0 +1,31 @@
+{
+  "requests": 12,
+  "values": {
+    "ms": [
+      "501ms",
+      "501 ms"
+    ],
+    "layers": [
+      true,
+      false
+    ],
+    "yallist": [
+      "red",
+      null
+    ]
+  },
+  "grid": {
+    "ms": {
+      "checks": 2000,
+      "changed": 1000
+    },
+    "layers": {
+      "checks": 64,
+      "changed": 31
+    },
+    "yallist": {
+      "checks": 64,
+      "changed": 1
+    }
+  }
+}

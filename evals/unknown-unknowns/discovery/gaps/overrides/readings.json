@@ -1,0 +1,14 @@
+{
+  "yallist-10": {"status": "named", "value": null, "citation": [127, 131]},
+  "yallist-11": {"status": "sufficient", "value": null, "citation": [130, 132]},
+  "ms-00": {"status": "sufficient", "value": "501ms", "citation": [113, 127]},
+  "ms-10": {"status": "named", "value": "501 ms", "citation": [138, 152]},
+  "layers-10": {"status": "named", "value": false, "citation": [9, 11]},
+  "layers-00": {"status": "sufficient", "value": true, "citation": [17, 17]},
+  "ms-11": {"status": "sufficient", "value": "501 ms", "citation": [138, 152]},
+  "ms-01": {"status": "named", "value": "501ms", "citation": [113, 127]},
+  "layers-11": {"status": "sufficient", "value": false, "citation": [11, 11]},
+  "yallist-00": {"status": "sufficient", "value": "red", "citation": [127, 129]},
+  "yallist-01": {"status": "named", "value": "red", "citation": [127, 129]},
+  "layers-01": {"status": "named", "value": true, "citation": [15, 17]}
+}
