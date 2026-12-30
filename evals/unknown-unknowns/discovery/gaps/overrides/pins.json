@@ -1,0 +1,46 @@
+{
+  "ms": {
+    "repo": "vercel/ms",
+    "ref": "2.1.3",
+    "path": "index.js",
+    "sha": "ea734fb73820316ed1c0f6a2f6e96dce0e3eb6f0",
+    "rev": "1c6264b795492e8fdecbc82cb8802fcfbfc08d26",
+    "local": "ms.cjs",
+    "bytes": 3024,
+    "sha256": "e5f0b6a946a9b2b356a28557728410717df54ea2f599edb619f9839df6b7b0e9",
+    "lines": 162
+  },
+  "layers": {
+    "repo": "mrdoob/three.js",
+    "ref": "r170",
+    "path": "src/core/Layers.js",
+    "sha": "568afe924b3e46cafecd803f8938379d9fc6df0a",
+    "rev": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+    "local": "layers.mjs",
+    "bytes": 577,
+    "sha256": "7225fd709336d1067458a54afbc1701d66b317084aa8f2e4ee0921850fd4d4f2",
+    "lines": 60
+  },
+  "yallist": {
+    "repo": "isaacs/yallist",
+    "ref": "v4.0.0",
+    "path": "yallist.js",
+    "sha": "4e83ab1c542a5130d551cfa506409c95bf2d4a36",
+    "rev": "1649cc57394b5affeca2c573943ebe3ed7d39119",
+    "local": "yallist.cjs",
+    "bytes": 8411,
+    "sha256": "69a10f726d26f8d804a3deaeac89f0106ddfa03d576d13971002fffc8f0e8a56",
+    "lines": 426
+  },
+  "iterator": {
+    "repo": "isaacs/yallist",
+    "ref": "v4.0.0",
+    "path": "iterator.js",
+    "sha": "d41c97a19f98495928bd657b330d3b687699e78c",
+    "rev": "1649cc57394b5affeca2c573943ebe3ed7d39119",
+    "local": "iterator.js",
+    "bytes": 207,
+    "sha256": "d02451fa396de7f9ec93cc6fb3b07aaa7be637acb3409a9ddebd1c2de9279c1a",
+    "lines": 8
+  }
+}
